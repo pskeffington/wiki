@@ -244,7 +244,7 @@ Lengths are in bits. Ideal lengths -log_2 pi(M) and -log_2 p(x|M) yield -log_2[p
 
 For finite discrete variables, use base-two logarithms for entropy, mutual information and the relative entropy in this identity.
 
-$
+$$
 H(X)=-\sum_x p(x)\log_2 p(x),\qquad
 I(X;Y)=H(X)-H(X\mid Y)
 =D_{\rm KL}(p_{XY}\Vert p_Xp_Y)\geq0.
@@ -640,14 +640,14 @@ $$
 The boundary term containing G vanishes. This representation assumes existence and sufficient regularity of G and u; it does not construct G for arbitrary domains.
 
 ### MAT-008-07 — Euler–Lagrange equation
-For a twice continuously differentiable Lagrangian L(t,q,v) and a smooth stationary path q with fixed endpoints, take smooth variations η vanishing at the endpoints. Differentiating the action under the integral and integrating by parts gives
+For a twice continuously differentiable scalar Lagrangian L(t,q,v) and a smooth scalar stationary path q with fixed endpoints, take smooth variations η vanishing at the endpoints. Differentiating the action under the integral and integrating by parts gives
 
 $$
 \delta S[q;\eta]=\int_a^b
 \left(L_q-\frac{d}{dt}L_v\right)\eta\,dt.
 $$
 
-The fundamental lemma of variational calculus implies L_q-dL_v/dt=0 componentwise. Stationarity alone does not establish a minimum.
+The fundamental lemma of variational calculus implies L_q-dL_v/dt=0. For vector paths, use the Euclidean inner product in the first variation and apply the lemma componentwise. Stationarity alone does not establish a minimum.
 
 ### MAT-008-08 — Beltrami identity
 If L(q,v) has no explicit time dependence, then along a smooth Euler–Lagrange solution,
@@ -1243,3 +1243,30 @@ Baseline blob: `f973f6d9b29e4b5ed0712322cdc2e9331ae223d674e4dbe83d072ea75ae99323
 | MAT-006-09 | Injective square-root embedding; expand squared distance and use nonnegative affinity. | Pass |
 
 Two prose clarifications applied: consistent base-two logarithms in MAT-004-02 and positive level count k in MAT-004-09. All 27 analytical checks pass with these clarifications. Display and inline equation strings unchanged. Cumulative review: 46 of 109 entries, 42 analytical passes and four outstanding theorem dependencies from MAT-QA-005. Remaining 63 entries unreviewed in this audit. Standard theorem dependencies, primary-source locators, independent review and formal machine verification remain outstanding. No private material added.
+
+## MAT-QA-007 — Mathematical correctness and equation recovery
+
+Baseline blob: `a5b947d7756caaa40576e124bbb777146bf53564f0f7ea97bbb98952ac7785d4`. MAT-QA-006 introduced a single-dollar opening delimiter in MAT-004-02 through JavaScript replacement-string dollar expansion. Restored the original display equation from the pre-QA-006 revision, preserving the intended prose clarification. Exact ordered display and inline equation comparison against that revision passes (147 extracted expressions). Prior claim of unchanged equation strings in MAT-QA-006 was incorrect. Fresh MathJax execution remains pending. The earlier 12-equation smoke-test assertion lacks retained execution evidence and is superseded by the user-reported 147-equation local run on the earlier source revision.
+
+| Entry | Analytical check | Disposition |
+|---|---|---|
+| MAT-007-01 | Geometric series, nontrivial root of unity | Pass |
+| MAT-007-02 | Unitary matrix preserves squared norm | Pass |
+| MAT-007-03 | Periodic integration by parts gives positive ik factor | Pass |
+| MAT-007-04 | Differentiate exponential series and inverse integrating factor | Pass |
+| MAT-007-05 | Jordan polynomial times decaying exponential; eigenvector necessity | Pass |
+| MAT-007-06 | Integration by parts; homogeneous boundary flux vanishes | Pass |
+| MAT-007-07 | Inverse basis matrices cancel | Pass |
+| MAT-007-08 | Jacobian congruence preserves quadratic form | Pass |
+| MAT-007-09 | Permute compatibility equations and contract inverse metric | Pass |
+| MAT-008-01 | Rectangular case follows from FTC; general theorem invoked | Theorem verification pending |
+| MAT-008-02 | Induced orientation consistent; general theorem invoked | Theorem verification pending |
+| MAT-008-03 | Product rule and subtraction cancel gradient term | Pass |
+| MAT-008-04 | Inner normal derivative positive; unit flux and vanishing remainder | Pass |
+| MAT-008-05 | Zero gradient energy and connectedness imply zero difference | Pass |
+| MAT-008-06 | Green identity with negative Laplacian gives negative boundary term | Pass |
+| MAT-008-07 | Differentiate action and integrate by parts; scalar notation clarified | Pass |
+| MAT-008-08 | Chain rule cancels acceleration term; autonomous condition required | Pass |
+| MAT-008-09 | Cross term cancels by Poisson equation; strictness by uniqueness | Pass |
+
+18 entries reviewed: 16 analytical passes, two invoked theorem dependencies. Clarified scalar first variation and vector extension in MAT-008-07 without changing its equation. Cumulative: 64/109 reviewed, 58 analytical passes, six outstanding theorem dependencies, 45 unreviewed. Same-assistant review only; source pinpoints, independent review and formal proofs pending.
