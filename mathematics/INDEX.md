@@ -144,3 +144,84 @@ Reviewed blob: 20a59c8aaa59acf8f86f9c0865815924e9da6ef2768603c355e580540331ecc4.
 | 10 | Nearest-integer rounding error is at most 1/2, including ties. |
 
 Analytical checks: 10/10. Two terminology clarifications applied (energy seminorm and positive-weight connectivity). This is a same-assistant analytical review, not independent peer review or formal machine verification. Primary-source pinpoint verification remains pending. No new research claims or private material added.
+
+## MAT-003 — Topology, spectral theory and persistence
+
+Established mathematical facts only. The following nine entries distinguish elementary derivations from invoked published theorems. All complexes and matrices are finite unless otherwise specified.
+
+### MAT-003-01 — Abstract simplicial complex
+
+A simplicial complex K is a collection of finite vertex subsets closed under taking subsets. Its dimension is the maximum of |sigma|-1 over its nonempty simplices. For a simple graph G, the clique complex consists of its complete vertex subsets. Every subset of a clique is a clique, proving closure. The clique complex is not generally determined by graph homology alone.
+
+### MAT-003-02 — Dominated vertex and strong collapse
+
+Let v and w be distinct vertices of K. If every maximal simplex containing v also contains w, deleting v is an elementary strong collapse. The vertex map r sends v to w and fixes all other vertices. For every simplex sigma, the union of sigma and r(sigma) is a simplex, since any maximal simplex containing v contains w. Hence r is simplicial and the inclusion composed with r is contiguous to the identity. The geometric realizations are homotopy equivalent. For a clique complex this dominance condition is equivalent to closed-neighborhood inclusion N[v] subset N[w].
+
+### MAT-003-03 — Strong core
+
+Repeated elementary strong collapses terminate because each removes one vertex. A complex with no dominated vertices is minimal under these operations. The strong-core uniqueness theorem states that minimal complexes of the same strong homotopy type are simplicially isomorphic. This is an invoked theorem, not a full proof here. Ordinary homotopy equivalence alone does not imply strong-core isomorphism.
+
+### MAT-003-04 — Eigenvalue interlacing
+
+For a real symmetric n by n matrix A with ascending eigenvalues lambda_i, and an n by m matrix Q with orthonormal columns, the eigenvalues mu_i of Q^T A Q satisfy
+
+$$
+\lambda_i\leq\mu_i\leq\lambda_{i+n-m},\qquad 1\leq i\leq m.
+$$
+
+The Courant–Fischer minimum over i-dimensional subspaces restricted to im(Q) gives the lower bound; the maximum over (m-i+1)-dimensional subspaces restricted to im(Q) gives the upper bound. An arbitrary nonorthonormal restriction does not satisfy this statement without modification.
+
+### MAT-003-05 — Cheeger inequality
+
+For a connected undirected nonnegatively weighted graph with at least two vertices and positive degrees, define conductance h as the minimum over nonempty proper vertex sets of cut weight divided by the smaller of the two volumes. If mu_2 is the second smallest eigenvalue of the normalized Laplacian, the standard Cheeger inequality is
+
+$$
+\frac{\mu_2}{2}\leq h\leq\sqrt{2\mu_2}.
+$$
+
+The lower bound follows by inserting a degree-centered two-valued indicator into the normalized Rayleigh quotient: mu_2 is at most cut(S,S^c)(1/vol(S)+1/vol(S^c)), which is at most twice the conductance of S. The upper bound invokes the standard sweep-cut theorem; its full proof is not reproduced here.
+
+### MAT-003-06 — Spectral sparsification
+
+The Batson–Spielman–Srivastava theorem gives, for a weighted undirected graph G on n vertices and real d>1, a reweighted subgraph H with at most ceil(d(n-1)) edges and
+
+$$
+L_G\preceq L_H\preceq
+\left(\frac{\sqrt d+1}{\sqrt d-1}\right)^2 L_G.
+$$
+
+Here the order is the positive-semidefinite matrix order. Multiplying H's weights by (1-1/sqrt(d))^2 yields lower and upper factors (1-1/sqrt(d))^2 and (1+1/sqrt(d))^2 respectively. This rescaling is elementary algebra; the existence theorem is invoked, not reproved. The vertex set is unchanged.
+
+### MAT-003-07 — Sublevel filtration
+
+For a continuous real function f on a topological space X, define X_f(t)={x in X:f(x)<=t}. If s<=t then X_f(s) is contained in X_f(t). Applying homology in a fixed degree over a fixed field produces a persistence module with structure maps induced by inclusion. Functoriality gives identity and composition laws.
+
+### MAT-003-08 — Interleaving from uniform error
+
+For functions f,g on the same space with finite uniform distance delta=||f-g||_infinity,
+
+$$
+X_f(t)\subseteq X_g(t+\delta),\qquad
+X_g(t)\subseteq X_f(t+\delta).
+$$
+
+Indeed f(x)<=t implies g(x)<=f(x)+delta<=t+delta, and conversely with f,g exchanged. The two compositions are inclusions shifted by 2 delta, so the induced homology modules are delta-interleaved. This does not directly compare functions on unrelated spaces.
+
+### MAT-003-09 — Bottleneck stability
+
+For continuous tame functions f,g on a common triangulable space, in a fixed homological degree over a field, the persistence stability theorem gives
+
+$$
+d_B(D(f),D(g))\leq\|f-g\|_\infty.
+$$
+
+The bottleneck distance minimizes the maximum L-infinity matching cost, allowing matching to the diagonal and respecting essential classes. The interleaving argument above establishes the input comparison; the diagram matching theorem is an invoked dependency, not an elementary consequence without additional hypotheses.
+
+### Reference pointers and validation boundary
+
+- Barmak and Minian, Strong homotopy types, nerves and collapses, Discrete & Computational Geometry (2012).
+- Chung, Spectral Graph Theory, AMS (1997).
+- Batson, Spielman and Srivastava, Twice-Ramanujan Sparsifiers: https://arxiv.org/abs/0808.0163
+- Cohen-Steiner, Edelsbrunner and Harer, Stability of Persistence Diagrams, Discrete & Computational Geometry (2007).
+
+These are bibliographic pointers, not freshly verified pinpoint citations. Elementary derivations were checked analytically; invoked deep theorems are explicitly identified. Independent review, formal verification and primary-source page checks remain pending.
