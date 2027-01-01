@@ -109,3 +109,66 @@ Specimen 2, exposed ends unless specified. A 13 cm hemisphere gave 10.694% versu
 | Median | 8.7156 | 3.6121 | 10.3651 | 10.5495 |
 
 Cut-face sensitivity dominates the longitudinal estimate. Retain both cases. The seven specimens are correlated proxies from two donors. Living seawater impedance, extended anatomy, anisotropy, cardiac source calibration, finite sea induction and aircraft noise remain unresolved.
+
+## SP-C0019 | Living skin and seawater evidence
+
+**Open.** The target is the local complex transfer impedance of intact living torso skin in natural seawater over 1–40 Hz. A bounded primary literature search covering seawater, saltwater, immersion, saline, human skin resistance, electrode impedance, underwater ECG and in-water EIT found no eligible spectrum with known effective area and separated skin impedance. This is a search result, not proof of absence.
+
+### Evidence ledger
+
+| Source and locator | Observation | Use |
+|---|---|---|
+| [Adler et al. 2025](https://doi.org/10.1088/1361-6579/adb82c), tests in human subjects | One supine adult in a salt-added tank approximating seawater. Tight neoprene electrode belts limited water at the skin. | Thoracic immersion and current shunting context. EIT ventilation measurements cannot isolate bare skin. |
+| [Graphite electrodes, 2016](https://pmc.ncbi.nlm.nih.gov/articles/PMC4851056/), Table 1 and methods | Human ECG in saltwater prepared to approximate 35 g/kg. | Waveform quality depends on electrodes. No skin spectrum extracted. |
+| [Skin hydration dynamics, 2020](https://doi.org/10.1038/s41598-020-73684-y), Table 1 and Fig. 2 | Four volunteers, 12 forearm sites, 150 mM NaCl, 0–16 min. | Supports time dependence. Do not extrapolate kHz data or pig temperature measurements to living torso skin at 10 Hz. |
+| [Evaluation of skin damage I, 1973](https://doi.org/10.1111/j.1365-2133.1973.tb02992.x), abstract only | 25 Hz, 6 square centimetres, NaCl and alkali exposures. | Low-frequency precedent. No verified seawater coefficient. |
+| [Textile electrode study, 2024](https://www.sciencedirect.com/science/article/pii/S0924424724000037), abstract | Wetted textile contacts and multiple NaCl concentrations. | Contact geometry and liquid amount confound salinity. 35% is distinct from 35 g/kg. |
+| [Time Evolution of the Skin–Electrode Interface, 2021](https://doi.org/10.3390/s21155210), sections 2.1–2.2, Fig. 2 and Table 1 | 14 participants, alcohol-cleaned upper arm, pre-gelled electrodes, 1 Hz to 100 kHz. | Only the fitted epidermal branch of the no-additional-treatment group enters this sensitivity run. |
+
+### Which impedance belongs in the model?
+
+Let $s$ denote location, $t$ exposure duration, $S$ salinity and $\Theta$ temperature. With outward normal current density in A/m² and a voltage jump in V, define
+
+$$
+Z_A(f,s,t,S,\Theta)=\frac{V_b-V_w}{j_n}\quad[\Omega\,\mathrm m^2].
+$$
+
+For a uniform single contact of area $A$, $Z_A=A Z_{skin}$. For two identical series contacts with independently known remaining series impedance, $Z_A=A(Z_{meas}-Z_{other})/2$. This requires complex subtraction, equal contacts, uniform current density and no parallel water shunt. For a parallel shunt the ideal lumped relation becomes $1/Z_{meas}=1/Z_{path}+1/Z_{shunt}$. One measured scalar magnitude cannot determine both complex paths. For parallel patches with a common voltage jump, $Z_{A,eq}=(\sum_i A_i)/(\sum_i A_i/Z_{A,i})$. For nonuniform potential, solve the local face equations in C0018.
+
+### Living-human proxy calculation
+
+Use a parallel epidermal resistance and capacitance per unit area. Omit gel, electrode polarization and the subcutaneous series term to avoid assigning them to the skin boundary. The existing bulk torso represents deeper tissue approximately. With $e^{i\omega t}$ and $\omega=2\pi f$,
+
+$$
+R_A=0.1R_{table},\quad C_A=10^{-5}C_{table},\quad
+Z_A=\frac{R_A}{1+i\omega R_A C_A}
+=\frac{R_A(1-i\omega R_A C_A)}{1+(\omega R_A C_A)^2}.
+$$
+
+The resistance input is in kΩ cm² and capacitance in nF/cm². Converted units are Ω m² and F/m². Thus $|Z_A|=R_A/\sqrt{1+(\omega R_A C_A)^2}$ and $\arg Z_A=-\arctan(\omega R_A C_A)$. Using fitted group means gives a scenario, since $T(E[R],E[C])$ need not equal $E[T(R,C)]$.
+
+At 10 Hz insert the complex value into both the C0017 analytical transfer and every wet C0018 face. The first check is $100|3/(2.05+2Z_A)|$ with numerical SI values for the 20 cm hemisphere. The CT calculation uses the sealed superior/inferior cuts, 12 mm cells, 24 cm padding, 143,985 unknowns and 4 S/m water. The times below refer exclusively to electrode wear.
+
+| Wear | R table | C table | Complex impedance (Ω m²) | Magnitude | Hemisphere % | CT transverse % | CT longitudinal % |
+|---|---:|---:|---|---:|---:|---:|---:|
+| 5 min | 86.38 | 242.62 | 3.15952 − 4.16045i | 5.22417 | 25.42024 | 14.30758 | 6.00268 |
+| 8 h | 47.07 | 27.98 | 4.67499 − 0.38686i | 4.69097 | 26.25545 | 14.55413 | 6.29944 |
+| 24 h | 40.90 | 34.70 | 4.05773 − 0.36184i | 4.07383 | 29.43718 | 16.21312 | 7.10475 |
+
+All six CT solves converged. Maximum absolute net outer flux imbalance was below 3.0e-8 A for the normalized unit current moment. No new mesh convergence claim. Transfer percentages refer to the leading low-induction inverse-square coefficient relative to an ideal homogeneous half-space dipole. They describe neither detection probability nor a measured fraction of the total magnetic field.
+
+### Reproduction with the C0018 model
+
+Use the C0018 input files and dependencies. Set CAP=1 and OPENBLAS_NUM_THREADS=1 before running this isolated Python process.
+
+~~~python
+import model as m, numpy as np
+m.samples=[(86.38,242.62),(47.07,27.98),(40.90,34.70)]
+m.skin=lambda row,f:1/(1/(row[0]*.1)+2j*np.pi*f*row[1]*1e-5)
+for row in m.samples:
+ z=m.skin(row,10)
+ print(z,abs(z),100*abs(m.transfer(z)),flush=True)
+for ax in [0,2]:m.run(8,axis=ax,ids=range(3))
+~~~
+
+Retain the C0017 ex vivo and C0019 living upper-arm scenarios separately. No salinity, temperature or seawater exposure-time correction was fitted. Closing this item requires in vivo torso measurements with documented contact area, complex phase, frequency, water chemistry, temperature, duration and a method separating skin from electrode, bulk and shunt contributions. No absolute cardiac amplitude or airborne detection range follows.
