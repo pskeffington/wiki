@@ -1,0 +1,896 @@
+{
+  "file": "mathematics/INDEX.md",
+  "sha256": "cbb4636a32bf1fa1eddb0e115221e0dabd2ccf9634ee22ea3b665ff9a2fe9bbd",
+  "node": "v26.10.0",
+  "mathjax": "3.2.2",
+  "minimumDisplay": 113,
+  "display": 113,
+  "inline": 34,
+  "passed": 147,
+  "failed": 0,
+  "ok": true,
+  "results": [
+    {
+      "line": 20,
+      "display": false,
+      "tex": "L",
+      "status": "PASS"
+    },
+    {
+      "line": 20,
+      "display": false,
+      "tex": "P",
+      "status": "PASS"
+    },
+    {
+      "line": 20,
+      "display": false,
+      "tex": "Q=P^+",
+      "status": "PASS"
+    },
+    {
+      "line": 20,
+      "display": false,
+      "tex": "J=QP",
+      "status": "PASS"
+    },
+    {
+      "line": 20,
+      "display": false,
+      "tex": "L_c=Q^\\top LQ",
+      "status": "PASS"
+    },
+    {
+      "line": 22,
+      "display": true,
+      "tex": "\n(Px)^\\top L_c(Px)=(Jx)^\\top L(Jx).\n",
+      "status": "PASS"
+    },
+    {
+      "line": 30,
+      "display": false,
+      "tex": "\\|x\\|_L=\\sqrt{x^\\top Lx}",
+      "status": "PASS"
+    },
+    {
+      "line": 30,
+      "display": false,
+      "tex": "\\|(I-J)x\\|_L\\leq\\epsilon\\|x\\|_L",
+      "status": "PASS"
+    },
+    {
+      "line": 32,
+      "display": true,
+      "tex": "\n(1-\\epsilon)\\|x\\|_L\\leq\\|Px\\|_{L_c}\\leq(1+\\epsilon)\\|x\\|_L.\n",
+      "status": "PASS"
+    },
+    {
+      "line": 36,
+      "display": false,
+      "tex": "0\\leq\\epsilon<1",
+      "status": "PASS"
+    },
+    {
+      "line": 40,
+      "display": false,
+      "tex": "w_{ij}",
+      "status": "PASS"
+    },
+    {
+      "line": 40,
+      "display": false,
+      "tex": "L=D-A",
+      "status": "PASS"
+    },
+    {
+      "line": 40,
+      "display": false,
+      "tex": "D_{ii}=\\sum_j w_{ij}",
+      "status": "PASS"
+    },
+    {
+      "line": 42,
+      "display": true,
+      "tex": "\nx^\\top Lx=\\sum_{i\\lt j}w_{ij}(x_i-x_j)^2\\geq0.\n",
+      "status": "PASS"
+    },
+    {
+      "line": 46,
+      "display": false,
+      "tex": "L",
+      "status": "PASS"
+    },
+    {
+      "line": 50,
+      "display": false,
+      "tex": "\\lambda_i",
+      "status": "PASS"
+    },
+    {
+      "line": 50,
+      "display": false,
+      "tex": "t>0",
+      "status": "PASS"
+    },
+    {
+      "line": 50,
+      "display": false,
+      "tex": "Z=\\sum_i e^{-t\\lambda_i}",
+      "status": "PASS"
+    },
+    {
+      "line": 50,
+      "display": false,
+      "tex": "p_i=e^{-t\\lambda_i}/Z",
+      "status": "PASS"
+    },
+    {
+      "line": 50,
+      "display": false,
+      "tex": "S=-\\sum_i p_i\\log p_i",
+      "status": "PASS"
+    },
+    {
+      "line": 52,
+      "display": true,
+      "tex": "\nS=\\log Z+t\\mathbb E_p[\\lambda],\\qquad\n-\\frac{dS}{d\\log t}=t^2\\mathrm{Var}_p(\\lambda).\n",
+      "status": "PASS"
+    },
+    {
+      "line": 57,
+      "display": false,
+      "tex": "d\\log Z/dt=-\\mathbb E_p[\\lambda]",
+      "status": "PASS"
+    },
+    {
+      "line": 57,
+      "display": false,
+      "tex": "d\\mathbb E_p[\\lambda]/dt=-\\mathrm{Var}_p(\\lambda)",
+      "status": "PASS"
+    },
+    {
+      "line": 61,
+      "display": false,
+      "tex": "I,J",
+      "status": "PASS"
+    },
+    {
+      "line": 61,
+      "display": false,
+      "tex": "A",
+      "status": "PASS"
+    },
+    {
+      "line": 63,
+      "display": true,
+      "tex": "\nB_{IJ}=1-\\prod_{i\\in I,j\\in J}(1-A_{ij}).\n",
+      "status": "PASS"
+    },
+    {
+      "line": 71,
+      "display": false,
+      "tex": "i,j",
+      "status": "PASS"
+    },
+    {
+      "line": 73,
+      "display": true,
+      "tex": "\nR_{ij}=(e_i-e_j)^\\top L^+(e_i-e_j).\n",
+      "status": "PASS"
+    },
+    {
+      "line": 77,
+      "display": false,
+      "tex": "Lv=e_i-e_j",
+      "status": "PASS"
+    },
+    {
+      "line": 81,
+      "display": false,
+      "tex": "a,b",
+      "status": "PASS"
+    },
+    {
+      "line": 83,
+      "display": true,
+      "tex": "\n\\int_0^\\infty(e^{-at}-e^{-bt})^2dt\n=\\frac{1}{2a}+\\frac{1}{2b}-\\frac{2}{a+b}\n=\\frac{(a-b)^2}{2ab(a+b)}.\n",
+      "status": "PASS"
+    },
+    {
+      "line": 93,
+      "display": false,
+      "tex": "X\\to Y\\to Z",
+      "status": "PASS"
+    },
+    {
+      "line": 95,
+      "display": true,
+      "tex": "\nI(X;Y)-I(X;Z)=I(X;Y\\mid Z)\\geq0.\n",
+      "status": "PASS"
+    },
+    {
+      "line": 99,
+      "display": false,
+      "tex": "I(X;Z\\mid Y)=0",
+      "status": "PASS"
+    },
+    {
+      "line": 99,
+      "display": false,
+      "tex": "I(X;Y\\mid Z)=0",
+      "status": "PASS"
+    },
+    {
+      "line": 103,
+      "display": false,
+      "tex": "N=\\binom n2",
+      "status": "PASS"
+    },
+    {
+      "line": 103,
+      "display": false,
+      "tex": "0<p<1",
+      "status": "PASS"
+    },
+    {
+      "line": 103,
+      "display": false,
+      "tex": "m",
+      "status": "PASS"
+    },
+    {
+      "line": 105,
+      "display": true,
+      "tex": "\n\\mathcal L(p)=p^m(1-p)^{N-m}.\n",
+      "status": "PASS"
+    },
+    {
+      "line": 109,
+      "display": false,
+      "tex": "m",
+      "status": "PASS"
+    },
+    {
+      "line": 109,
+      "display": false,
+      "tex": "p",
+      "status": "PASS"
+    },
+    {
+      "line": 113,
+      "display": false,
+      "tex": "y",
+      "status": "PASS"
+    },
+    {
+      "line": 113,
+      "display": false,
+      "tex": "\\Delta>0",
+      "status": "PASS"
+    },
+    {
+      "line": 115,
+      "display": true,
+      "tex": "\nw=\\Delta\\mathrm{round}(y/\\Delta),\\qquad |w-y|\\leq\\Delta/2.\n",
+      "status": "PASS"
+    },
+    {
+      "line": 168,
+      "display": true,
+      "tex": "\n\\lambda_i\\leq\\mu_i\\leq\\lambda_{i+n-m},\\qquad 1\\leq i\\leq m.\n",
+      "status": "PASS"
+    },
+    {
+      "line": 178,
+      "display": true,
+      "tex": "\n\\frac{\\mu_2}{2}\\leq h\\leq\\sqrt{2\\mu_2}.\n",
+      "status": "PASS"
+    },
+    {
+      "line": 188,
+      "display": true,
+      "tex": "\nL_G\\preceq L_H\\preceq\n\\left(\\frac{\\sqrt d+1}{\\sqrt d-1}\\right)^2 L_G.\n",
+      "status": "PASS"
+    },
+    {
+      "line": 203,
+      "display": true,
+      "tex": "\nX_f(t)\\subseteq X_g(t+\\delta),\\qquad\nX_g(t)\\subseteq X_f(t+\\delta).\n",
+      "status": "PASS"
+    },
+    {
+      "line": 214,
+      "display": true,
+      "tex": "\nd_B(D(f),D(g))\\leq\\|f-g\\|_\\infty.\n",
+      "status": "PASS"
+    },
+    {
+      "line": 237,
+      "display": true,
+      "tex": "\n\\widehat M\\in\\arg\\min_M\\{\\ell(M)+\\ell(x\\mid M)\\}.\n",
+      "status": "PASS"
+    },
+    {
+      "line": 247,
+      "display": true,
+      "tex": "\nH(X)=-\\sum_x p(x)\\log_2 p(x),\\qquad\nI(X;Y)=H(X)-H(X\\mid Y)\n=D_{\\rm KL}(p_{XY}\\Vert p_Xp_Y)\\geq0.\n",
+      "status": "PASS"
+    },
+    {
+      "line": 259,
+      "display": true,
+      "tex": "\nI(\\Theta;X)=I(\\Theta;T)+I(\\Theta;X\\mid T).\n",
+      "status": "PASS"
+    },
+    {
+      "line": 269,
+      "display": true,
+      "tex": "\nP(M=m)=\\frac{n!}{\\prod_{i=1}^k m_i!}\\prod_{i=1}^k p_i^{m_i}.\n",
+      "status": "PASS"
+    },
+    {
+      "line": 279,
+      "display": true,
+      "tex": "\nq_A(x)=\\frac{q(x)\\mathbf 1_A(x)}{\\sum_{y\\in A}q(y)}.\n",
+      "status": "PASS"
+    },
+    {
+      "line": 289,
+      "display": true,
+      "tex": "\np\\mid m\\sim\\mathrm{Dirichlet}(\\alpha+m),\\qquad\nP(X_{n+1}=i\\mid m)=\\frac{\\alpha_i+m_i}{\\sum_j\\alpha_j+n}.\n",
+      "status": "PASS"
+    },
+    {
+      "line": 300,
+      "display": true,
+      "tex": "\nL=I-D_v^{-1/2}BW D_e^{-1}B^\\top D_v^{-1/2}.\n",
+      "status": "PASS"
+    },
+    {
+      "line": 306,
+      "display": true,
+      "tex": "\nx^\\top Lx=\\frac12\\sum_e\\frac{w_e}{\\delta_e}\n\\sum_{u,v\\in e}(z_u-z_v)^2\\geq0.\n",
+      "status": "PASS"
+    },
+    {
+      "line": 317,
+      "display": true,
+      "tex": "\nL_k=(Q_1Q_2\\cdots Q_k)^\\top L_0(Q_1Q_2\\cdots Q_k).\n",
+      "status": "PASS"
+    },
+    {
+      "line": 327,
+      "display": true,
+      "tex": "\n(1-\\epsilon_j)E_{j-1}\\leq E_j\\leq(1+\\epsilon_j)E_{j-1},\\quad 0\\leq\\epsilon_j\\lt 1.\n",
+      "status": "PASS"
+    },
+    {
+      "line": 333,
+      "display": true,
+      "tex": "\nE_0\\prod_{j=1}^k(1-\\epsilon_j)\\leq E_k\n\\leq E_0\\prod_{j=1}^k(1+\\epsilon_j).\n",
+      "status": "PASS"
+    },
+    {
+      "line": 356,
+      "display": true,
+      "tex": "\nd_G([x],[y])=\\min_{g\\in G}d(x,gy).\n",
+      "status": "PASS"
+    },
+    {
+      "line": 370,
+      "display": true,
+      "tex": "\n\\frac{f(x+h)-f(x-h)}{2h}\n=f'(x)+\\frac{h^2}{6}f'''(x)+O(h^4).\n",
+      "status": "PASS"
+    },
+    {
+      "line": 381,
+      "display": true,
+      "tex": "\n\\frac{f(x+h)-2f(x)+f(x-h)}{h^2}\n=f''(x)+\\frac{h^2}{12}f^{(4)}(x)+O(h^4).\n",
+      "status": "PASS"
+    },
+    {
+      "line": 392,
+      "display": true,
+      "tex": "\ny_n=(1+h\\lambda)^n y_0.\n",
+      "status": "PASS"
+    },
+    {
+      "line": 398,
+      "display": true,
+      "tex": "\n0\\lt h\\lt \\frac{2}{|\\lambda|}.\n",
+      "status": "PASS"
+    },
+    {
+      "line": 408,
+      "display": true,
+      "tex": "\nF(x)-F(x_*)=\\frac12(x-x_*)^\\top A(x-x_*).\n",
+      "status": "PASS"
+    },
+    {
+      "line": 418,
+      "display": true,
+      "tex": "\nAx-b+C^\\top\\lambda=0,\\qquad Cx=d.\n",
+      "status": "PASS"
+    },
+    {
+      "line": 424,
+      "display": true,
+      "tex": "\n\\lambda=(CA^{-1}C^\\top)^{-1}(CA^{-1}b-d).\n",
+      "status": "PASS"
+    },
+    {
+      "line": 434,
+      "display": true,
+      "tex": "\n\\lambda_{\\min}\\leq\\frac{x^\\top Ax}{x^\\top x}\\leq\\lambda_{\\max}.\n",
+      "status": "PASS"
+    },
+    {
+      "line": 455,
+      "display": true,
+      "tex": "\n\\frac{\\|\\delta x\\|_2}{\\|x\\|_2}\\leq\n\\|A^{-1}\\|_2\\|A\\|_2\\frac{\\|\\delta b\\|_2}{\\|b\\|_2}.\n",
+      "status": "PASS"
+    },
+    {
+      "line": 468,
+      "display": true,
+      "tex": "\nv^\\top Cv=E[(v^\\top(X-\\mu))^2]\\geq0.\n",
+      "status": "PASS"
+    },
+    {
+      "line": 477,
+      "display": true,
+      "tex": "\nP(|X-E[X]|\\geq t)\\leq\\frac{\\mathrm{Var}(X)}{t^2}.\n",
+      "status": "PASS"
+    },
+    {
+      "line": 487,
+      "display": true,
+      "tex": "\nI(\\theta)=\\sum_i\\frac{\\nabla p_i(\\theta)\\nabla p_i(\\theta)^\\top}{p_i(\\theta)}.\n",
+      "status": "PASS"
+    },
+    {
+      "line": 496,
+      "display": true,
+      "tex": "\nH(p,q)=\\frac{1}{\\sqrt{2}}\\left(\\sum_i(\\sqrt{p_i}-\\sqrt{q_i})^2\\right)^{1/2}.\n",
+      "status": "PASS"
+    },
+    {
+      "line": 510,
+      "display": true,
+      "tex": "\n\\sum_{n=0}^{N-1}e^{2\\pi i(j-k)n/N}=N\\delta_{jk}.\n",
+      "status": "PASS"
+    },
+    {
+      "line": 519,
+      "display": true,
+      "tex": "\n\\sum_k |X_k|^2=x^*F^*Fx=\\sum_n|x_n|^2.\n",
+      "status": "PASS"
+    },
+    {
+      "line": 531,
+      "display": true,
+      "tex": "\nx(t)=e^{tA}x_0,\\qquad x'(t)=Ax(t).\n",
+      "status": "PASS"
+    },
+    {
+      "line": 540,
+      "display": true,
+      "tex": "\ne^{tJ}=e^{t\\lambda}\\sum_{j=0}^{m-1}\\frac{t^jN^j}{j!}.\n",
+      "status": "PASS"
+    },
+    {
+      "line": 549,
+      "display": true,
+      "tex": "\n\\frac{d}{dt}\\frac12\\int_\\Omega u^2\\,dx=-\\kappa\\int_\\Omega|\\nabla u|^2\\,dx.\n",
+      "status": "PASS"
+    },
+    {
+      "line": 561,
+      "display": true,
+      "tex": "\ng'_{ab}=\\sum_{i,j}J^i_a g_{ij}J^j_b,\\qquad g'=J^\\top gJ.\n",
+      "status": "PASS"
+    },
+    {
+      "line": 570,
+      "display": true,
+      "tex": "\n\\Gamma^m_{ij}=\\frac12\\sum_k g^{mk}(\\partial_i g_{jk}+\\partial_j g_{ik}-\\partial_k g_{ij}).\n",
+      "status": "PASS"
+    },
+    {
+      "line": 584,
+      "display": true,
+      "tex": "\n\\int_\\Omega \\nabla\\cdot F\\,dx=\\int_{\\partial\\Omega}F\\cdot n\\,dS.\n",
+      "status": "PASS"
+    },
+    {
+      "line": 593,
+      "display": true,
+      "tex": "\n\\int_S(\\nabla\\times F)\\cdot n\\,dS=\\oint_{\\partial S}F\\cdot dr.\n",
+      "status": "PASS"
+    },
+    {
+      "line": 602,
+      "display": true,
+      "tex": "\n\\int_\\Omega(u\\Delta v+\\nabla u\\cdot\\nabla v)\\,dx\n=\\int_{\\partial\\Omega}u\\partial_n v\\,dS,\n",
+      "status": "PASS"
+    },
+    {
+      "line": 607,
+      "display": true,
+      "tex": "\n\\int_\\Omega(u\\Delta v-v\\Delta u)\\,dx\n=\\int_{\\partial\\Omega}(u\\partial_n v-v\\partial_n u)\\,dS.\n",
+      "status": "PASS"
+    },
+    {
+      "line": 617,
+      "display": true,
+      "tex": "\n\\int_{\\mathbb R^3}\\Phi(-\\Delta\\varphi)\\,dx=\\varphi(0).\n",
+      "status": "PASS"
+    },
+    {
+      "line": 626,
+      "display": true,
+      "tex": "\n\\int_\\Omega|\\nabla w|^2\\,dx=0.\n",
+      "status": "PASS"
+    },
+    {
+      "line": 635,
+      "display": true,
+      "tex": "\nu(x)=\\int_\\Omega G(x,y)f(y)\\,dy\n-\\int_{\\partial\\Omega}g(y)\\partial_{n_y}G(x,y)\\,dS_y.\n",
+      "status": "PASS"
+    },
+    {
+      "line": 645,
+      "display": true,
+      "tex": "\n\\delta S[q;\\eta]=\\int_a^b\n\\left(L_q-\\frac{d}{dt}L_v\\right)\\eta\\,dt.\n",
+      "status": "PASS"
+    },
+    {
+      "line": 655,
+      "display": true,
+      "tex": "\n\\frac{d}{dt}(v\\cdot L_v-L)\n=v\\cdot\\left(\\frac{d}{dt}L_v-L_q\\right)=0.\n",
+      "status": "PASS"
+    },
+    {
+      "line": 665,
+      "display": true,
+      "tex": "\nE[v]=\\int_\\Omega\\left(\\frac12|\\nabla v|^2-fv\\right)\\,dx.\n",
+      "status": "PASS"
+    },
+    {
+      "line": 671,
+      "display": true,
+      "tex": "\nE[u+w]-E[u]=\\frac12\\int_\\Omega|\\nabla w|^2\\,dx\\ge0.\n",
+      "status": "PASS"
+    },
+    {
+      "line": 687,
+      "display": true,
+      "tex": "\n\\|m_j-m_k\\|^2=2\\|x-m_j\\|^2+2\\|x-m_k\\|^2-4\\|x-(m_j+m_k)/2\\|^2.\n",
+      "status": "PASS"
+    },
+    {
+      "line": 693,
+      "display": true,
+      "tex": "\n\\|x-m\\|^2=\\|x-p\\|^2+\\|p-m\\|^2.\n",
+      "status": "PASS"
+    },
+    {
+      "line": 702,
+      "display": true,
+      "tex": "\n\\|x-p_N\\|^2=\\|x\\|^2-\\sum_{j=1}^N|\\langle x,e_j\\rangle|^2.\n",
+      "status": "PASS"
+    },
+    {
+      "line": 711,
+      "display": true,
+      "tex": "\nF(y)=\\langle y,g\\rangle,\\qquad g=\\frac{F(z)}{\\|z\\|^2}z.\n",
+      "status": "PASS"
+    },
+    {
+      "line": 720,
+      "display": true,
+      "tex": "\n\\langle u,v\\rangle_w=\\int_a^b uvw\\,dx,\n",
+      "status": "PASS"
+    },
+    {
+      "line": 726,
+      "display": true,
+      "tex": "\n\\langle u,Av\\rangle_w=\\int_a^b(pu'v'+quv)\\,dx=\\langle Au,v\\rangle_w.\n",
+      "status": "PASS"
+    },
+    {
+      "line": 735,
+      "display": true,
+      "tex": "\n\\lambda=\\frac{\\int_a^b(p|u'|^2+q|u|^2)\\,dx}{\\int_a^b w|u|^2\\,dx}.\n",
+      "status": "PASS"
+    },
+    {
+      "line": 744,
+      "display": true,
+      "tex": "\n\\lambda_n=(n\\pi/L)^2,\\qquad e_n(x)=\\sqrt{2/L}\\sin(n\\pi x/L),\\quad n=1,2,\\ldots.\n",
+      "status": "PASS"
+    },
+    {
+      "line": 753,
+      "display": true,
+      "tex": "\n(\\partial_i T)(\\varphi)=-T(\\partial_i\\varphi).\n",
+      "status": "PASS"
+    },
+    {
+      "line": 762,
+      "display": true,
+      "tex": "\nu'=\\mathrm{sgn}(x),\\qquad u''=2\\delta_0\n",
+      "status": "PASS"
+    },
+    {
+      "line": 771,
+      "display": true,
+      "tex": "\n\\|u\\|_{H^1}^2=\\|u\\|_{L^2}^2+\\sum_i\\|\\partial_i u\\|_{L^2}^2.\n",
+      "status": "PASS"
+    },
+    {
+      "line": 777,
+      "display": true,
+      "tex": "\n\\int_\\Omega u_j\\partial_i\\varphi\\,dx=-\\int_\\Omega(\\partial_i u_j)\\varphi\\,dx.\n",
+      "status": "PASS"
+    },
+    {
+      "line": 792,
+      "display": true,
+      "tex": "\n\\mu\\left(\\bigcup_{n=1}^{\\infty}A_n\\right)=\\lim_{n\\to\\infty}\\mu(A_n).\n",
+      "status": "PASS"
+    },
+    {
+      "line": 801,
+      "display": true,
+      "tex": "\n\\lim_{n\\to\\infty}\\int f_n\\,d\\mu=\\int f\\,d\\mu.\n",
+      "status": "PASS"
+    },
+    {
+      "line": 810,
+      "display": true,
+      "tex": "\n\\int\\liminf_{n\\to\\infty} f_n\\,d\\mu\\leq\\liminf_{n\\to\\infty}\\int f_n\\,d\\mu.\n",
+      "status": "PASS"
+    },
+    {
+      "line": 816,
+      "display": true,
+      "tex": "\n\\lim_{n\\to\\infty}\\int f_n\\,d\\mu=\\int f\\,d\\mu.\n",
+      "status": "PASS"
+    },
+    {
+      "line": 825,
+      "display": true,
+      "tex": "\nh=\\sum_{k=1}^{\\infty}|u_{k+1}-u_k|,\\qquad \\|h\\|_p\\leq 1.\n",
+      "status": "PASS"
+    },
+    {
+      "line": 831,
+      "display": true,
+      "tex": "\n\\|u-u_k\\|_p\\leq\\sum_{j=k}^{\\infty}2^{-j}.\n",
+      "status": "PASS"
+    },
+    {
+      "line": 840,
+      "display": true,
+      "tex": "\n\\|ST\\|\\leq\\|S\\|\\|T\\|.\n",
+      "status": "PASS"
+    },
+    {
+      "line": 846,
+      "display": true,
+      "tex": "\n(I-T)^{-1}=\\sum_{k=0}^{\\infty}T^k,\\qquad\n\\|(I-T)^{-1}\\|\\leq\\frac{1}{1-\\|T\\|}.\n",
+      "status": "PASS"
+    },
+    {
+      "line": 856,
+      "display": true,
+      "tex": "\nd(x_n,x_m)\\leq\\frac{q^n}{1-q}d(x_0,x_1).\n",
+      "status": "PASS"
+    },
+    {
+      "line": 868,
+      "display": true,
+      "tex": "\nKx=\\sum_j\\lambda_j\\langle x,e_j\\rangle e_j\n",
+      "status": "PASS"
+    },
+    {
+      "line": 877,
+      "display": true,
+      "tex": "\n(I-\\alpha K)u=f.\n",
+      "status": "PASS"
+    },
+    {
+      "line": 883,
+      "display": true,
+      "tex": "\n(1-\\alpha\\lambda_j)\\langle u,e_j\\rangle=\\langle f,e_j\\rangle.\n",
+      "status": "PASS"
+    },
+    {
+      "line": 898,
+      "display": true,
+      "tex": "\nu_x=v_y,\\qquad u_y=-v_x.\n",
+      "status": "PASS"
+    },
+    {
+      "line": 907,
+      "display": true,
+      "tex": "\nf(z)=\\frac{1}{2\\pi i}\\oint_C\\frac{f(w)}{w-z}\\,dw.\n",
+      "status": "PASS"
+    },
+    {
+      "line": 913,
+      "display": true,
+      "tex": "\nf^{(n)}(z)=\\frac{n!}{2\\pi i}\\oint_C\\frac{f(w)}{(w-z)^{n+1}}\\,dw.\n",
+      "status": "PASS"
+    },
+    {
+      "line": 922,
+      "display": true,
+      "tex": "\n\\oint_C f(z)\\,dz=2\\pi i\\sum_j r_j.\n",
+      "status": "PASS"
+    },
+    {
+      "line": 931,
+      "display": true,
+      "tex": "\nF(s)=\\int_0^\\infty e^{-st}f(t)\\,dt.\n",
+      "status": "PASS"
+    },
+    {
+      "line": 937,
+      "display": true,
+      "tex": "\n\\int_0^\\infty e^{-st}f'(t)\\,dt=sF(s)-f(0).\n",
+      "status": "PASS"
+    },
+    {
+      "line": 946,
+      "display": true,
+      "tex": "\n\\int_0^\\infty e^{-st}h(t)\\,dt=F(s)G(s).\n",
+      "status": "PASS"
+    },
+    {
+      "line": 955,
+      "display": true,
+      "tex": "\nf(t)=\\frac{e^{ct}}{2\\pi}\\int_{-\\infty}^{\\infty}e^{i\\omega t}F(c+i\\omega)\\,d\\omega.\n",
+      "status": "PASS"
+    },
+    {
+      "line": 964,
+      "display": true,
+      "tex": "\nf(x)=\\sum_{k=0}^{n}\\frac{f^{(k)}(a)}{k!}(x-a)^k+\n\\frac{1}{n!}\\int_a^x(x-t)^n f^{(n+1)}(t)\\,dt.\n",
+      "status": "PASS"
+    },
+    {
+      "line": 971,
+      "display": true,
+      "tex": "\n|R_n(x)|\\leq\\frac{M|x-a|^{n+1}}{(n+1)!}.\n",
+      "status": "PASS"
+    },
+    {
+      "line": 980,
+      "display": true,
+      "tex": "\n\\lim_{t\\to\\infty}\\sqrt{t}\\,e^{t\\phi(x_0)}\n\\int_a^b e^{-t\\phi(x)}g(x)\\,dx\n=g(x_0)\\sqrt{\\frac{2\\pi}{\\phi''(x_0)}}.\n",
+      "status": "PASS"
+    },
+    {
+      "line": 991,
+      "display": true,
+      "tex": "\n\\int e^{it\\phi(x)}g(x)\\,dx=\ne^{it\\phi(x_0)+i\\pi\\sigma/4}\ng(x_0)\\sqrt{\\frac{2\\pi}{t|\\phi''(x_0)|}}+O(t^{-3/2}),\n",
+      "status": "PASS"
+    },
+    {
+      "line": 1008,
+      "display": true,
+      "tex": "\n|G|=[G:H]|H|.\n",
+      "status": "PASS"
+    },
+    {
+      "line": 1017,
+      "display": true,
+      "tex": "\nf(gng^{-1})=f(g)f(n)f(g)^{-1}=e_K.\n",
+      "status": "PASS"
+    },
+    {
+      "line": 1026,
+      "display": true,
+      "tex": "\nG/N\\cong f(G).\n",
+      "status": "PASS"
+    },
+    {
+      "line": 1036,
+      "display": true,
+      "tex": "\na^{\\phi(m)}\\equiv 1\\pmod m.\n",
+      "status": "PASS"
+    },
+    {
+      "line": 1045,
+      "display": true,
+      "tex": "\nx=\\sum_i a_i M_i u_i\\pmod M.\n",
+      "status": "PASS"
+    },
+    {
+      "line": 1054,
+      "display": true,
+      "tex": "\n\\partial_k[v_0,\\ldots,v_k]=\n\\sum_{j=0}^{k}(-1)^j[v_0,\\ldots,\\widehat{v_j},\\ldots,v_k].\n",
+      "status": "PASS"
+    },
+    {
+      "line": 1061,
+      "display": true,
+      "tex": "\n\\partial_{k-1}\\partial_k=0.\n",
+      "status": "PASS"
+    },
+    {
+      "line": 1070,
+      "display": true,
+      "tex": "\nH_k=\\ker\\partial_k/\\mathrm{im}\\,\\partial_{k+1}.\n",
+      "status": "PASS"
+    },
+    {
+      "line": 1076,
+      "display": true,
+      "tex": "\n\\beta_k=\\dim H_k=n_k-r_k-r_{k+1}.\n",
+      "status": "PASS"
+    },
+    {
+      "line": 1085,
+      "display": true,
+      "tex": "\n\\chi=\\sum_{k=0}^{d}(-1)^k n_k\n=\\sum_{k=0}^{d}(-1)^k\\beta_k.\n",
+      "status": "PASS"
+    },
+    {
+      "line": 1101,
+      "display": true,
+      "tex": "\na'b'-ab=aj+bi+ij\\in I.\n",
+      "status": "PASS"
+    },
+    {
+      "line": 1110,
+      "display": true,
+      "tex": "\nR/I\\cong f(R).\n",
+      "status": "PASS"
+    },
+    {
+      "line": 1117,
+      "display": true,
+      "tex": "\n\\dim_F F[x]/(p)=d.\n",
+      "status": "PASS"
+    },
+    {
+      "line": 1126,
+      "display": true,
+      "tex": "\nua+vp=1.\n",
+      "status": "PASS"
+    },
+    {
+      "line": 1135,
+      "display": true,
+      "tex": "\n[L:F]=[L:K][K:F].\n",
+      "status": "PASS"
+    },
+    {
+      "line": 1142,
+      "display": true,
+      "tex": "\n(a+b)^p=a^p+b^p,\\qquad (ab)^p=a^pb^p.\n",
+      "status": "PASS"
+    },
+    {
+      "line": 1151,
+      "display": true,
+      "tex": "\n\\partial^D_k f_k=f_{k-1}\\partial^C_k.\n",
+      "status": "PASS"
+    },
+    {
+      "line": 1160,
+      "display": true,
+      "tex": "\nH_k(f)([z])=[f_k(z)].\n",
+      "status": "PASS"
+    },
+    {
+      "line": 1169,
+      "display": true,
+      "tex": "\nf_k-g_k=\\partial^D_{k+1}s_k+s_{k-1}\\partial^C_k.\n",
+      "status": "PASS"
+    }
+  ]
+}
