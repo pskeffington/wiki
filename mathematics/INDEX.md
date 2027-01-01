@@ -440,3 +440,64 @@ Expand x in an orthonormal eigenbasis. The quotient is a convex combination of e
 ### MAT-005 — Verification boundary
 
 Analytical checks: class intersection, orbit representative invariance and triangle inequality, partition refinement, Taylor cancellation for both stencils, scalar amplification, completion of squares, Schur complement invertibility, and eigenbasis expansion. These are same-assistant derivations of standard mathematics, not claims of novel research. Bibliographic leads: standard texts on discrete mathematics, numerical analysis and convex optimization. Primary-source pinpoint checks, independent review and live math rendering remain pending. No private research material transferred.
+
+## MAT-006 — Matrix analysis, probability and information geometry
+
+### MAT-006-01 — Singular value decomposition
+For a real matrix A, diagonalize the positive semidefinite matrix A^T A in an orthonormal basis. For each positive eigenvalue s_i^2, define u_i=Av_i/s_i. These vectors are orthonormal. Completing the bases gives A=U Sigma V^T, with nonnegative singular values.
+
+### MAT-006-02 — Moore–Penrose inverse
+From the singular value decomposition, replace each positive singular value by its reciprocal and transpose the rectangular diagonal matrix to obtain Sigma^+. Then A^+=V Sigma^+ U^T. Multiplication verifies AA^+A=A, A^+AA^+=A^+, and symmetry of both AA^+ and A^+A.
+
+### MAT-006-03 — Linear system conditioning
+For invertible A and fixed A, let Ax=b and A(x+delta x)=b+delta b, with b nonzero. Submultiplicativity of the induced Euclidean norm gives
+
+$$
+\frac{\|\delta x\|_2}{\|x\|_2}\leq
+\|A^{-1}\|_2\|A\|_2\frac{\|\delta b\|_2}{\|b\|_2}.
+$$
+
+The condition number equals the ratio of largest to smallest singular values. This bound does not cover perturbations of A.
+
+### MAT-006-04 — Linearity of expectation
+For integrable random variables X and Y and real constants a,b, integration against their probability measure yields E[aX+bY]=aE[X]+bE[Y]. Independence is not required.
+
+### MAT-006-05 — Covariance positivity
+For a random vector X with finite second moments, write mu=E[X] and C=E[(X-mu)(X-mu)^T]. For every real vector v,
+
+$$
+v^\top Cv=E[(v^\top(X-\mu))^2]\geq0.
+$$
+
+Thus C is symmetric positive semidefinite.
+
+### MAT-006-06 — Chebyshev inequality
+For finite variance and t>0, the indicator of |X-E[X]| at least t is bounded by (X-E[X])^2/t^2. Taking expectations gives
+
+$$
+P(|X-E[X]|\geq t)\leq\frac{\mathrm{Var}(X)}{t^2}.
+$$
+
+### MAT-006-07 — Relative entropy nonnegativity
+For finite probability distributions p,q with q positive on the support of p, define D(p||q)=sum over p_i>0 of p_i log(p_i/q_i). The inequality -log z >= 1-z gives D(p||q) >= 1-sum over the support of p of q_i >= 0. Equality holds exactly when p=q. If q vanishes where p is positive, the divergence is infinite.
+
+### MAT-006-08 — Fisher information
+For a differentiable finite-outcome model with strictly positive probabilities p_i(theta), the score is the gradient of log p_i. Its expectation is zero by differentiation of normalization. Its second moment is
+
+$$
+I(\theta)=\sum_i\frac{\nabla p_i(\theta)\nabla p_i(\theta)^\top}{p_i(\theta)}.
+$$
+
+This matrix is positive semidefinite as a sum of positive weighted outer products.
+
+### MAT-006-09 — Hellinger distance
+For finite probability distributions, define
+
+$$
+H(p,q)=\frac{1}{\sqrt{2}}\left(\sum_i(\sqrt{p_i}-\sqrt{q_i})^2\right)^{1/2}.
+$$
+
+This is a metric because the square-root embedding is injective and the Euclidean distance satisfies the metric axioms. Expanding the square gives H^2=1-sum_i sqrt(p_i q_i), hence 0 <= H <= 1.
+
+### MAT-006 — Verification boundary
+Analytical review covers orthonormality, pseudoinverse identities, norm bounds, integration linearity, covariance positivity, indicator domination, logarithmic inequality, score normalization and Euclidean metric properties. These are standard mathematical results, not novel research claims. Independent review, primary-source pinpoint verification and live rendering remain pending.
