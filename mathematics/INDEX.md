@@ -575,3 +575,104 @@ Substitution verifies both conditions, establishing the unique local coefficient
 
 ### MAT-007 — Verification boundary
 Nine established results with independently worded derivations. Analytical checks: geometric-series orthogonality, unitary normalization, periodic boundary cancellation, exponential convergence and uniqueness, Jordan-block decay, heat boundary flux, inverse basis transformation, metric congruence and connection symmetry/compatibility. No private research content included. Primary-source pinpoint locators, independent review, formal machine proof and live rendering remain pending.
+
+## MAT-008 — Vector calculus, elliptic equations and variational calculus
+
+### MAT-008-01 — Divergence theorem
+For a bounded domain Ω with piecewise smooth boundary and outward unit normal n, and a continuously differentiable vector field F on a neighborhood of its closure,
+
+$$
+\int_\Omega \nabla\cdot F\,dx=\int_{\partial\Omega}F\cdot n\,dS.
+$$
+
+This is an invoked classical theorem. On a rectangular box it follows by integrating each partial derivative along its coordinate using the fundamental theorem of calculus. The general domain extension requires the divergence theorem, not merely the rectangular calculation.
+
+### MAT-008-02 — Stokes theorem
+For an oriented compact smooth surface S in three-dimensional Euclidean space with smooth boundary and a continuously differentiable field F,
+
+$$
+\int_S(\nabla\times F)\cdot n\,dS=\oint_{\partial S}F\cdot dr.
+$$
+
+The boundary orientation is induced by the surface orientation. This is an invoked theorem. In a planar coordinate patch it reduces to Green's theorem by the chain rule; contributions on internal patch boundaries cancel under consistent orientations.
+
+### MAT-008-03 — Green identities
+For twice continuously differentiable real u,v on the closure of a bounded smooth domain, apply MAT-008-01 to u∇v and subtract the identity with u,v exchanged:
+
+$$
+\int_\Omega(u\Delta v+\nabla u\cdot\nabla v)\,dx
+=\int_{\partial\Omega}u\partial_n v\,dS,
+$$
+
+$$
+\int_\Omega(u\Delta v-v\Delta u)\,dx
+=\int_{\partial\Omega}(u\partial_n v-v\partial_n u)\,dS.
+$$
+
+The first follows from the product rule; the second cancels the symmetric gradient term.
+
+### MAT-008-04 — Fundamental solution of the negative Laplacian
+In three dimensions, let Φ(x)=1/(4π|x|) for x≠0. The radial Laplacian Φ''+2Φ'/r vanishes away from zero. On a sphere of radius ε, the outward flux of -∇Φ is one. For a smooth compactly supported test function φ, Green's second identity on the punctured domain gives
+
+$$
+\int_{\mathbb R^3}\Phi(-\Delta\varphi)\,dx=\varphi(0).
+$$
+
+Indeed the inner boundary normal points toward the origin, so the term involving φ times the normal derivative of Φ tends to φ(0); the term involving Φ times the normal derivative of φ is O(ε). Thus -ΔΦ=δ₀ distributionally, with the sign fixed by the unit flux.
+
+### MAT-008-05 — Dirichlet uniqueness for Poisson's equation
+On a bounded connected smooth domain, suppose two classical solutions satisfy -Δu=f and identical Dirichlet boundary data. Their difference w is harmonic with zero boundary values. Green's first identity gives
+
+$$
+\int_\Omega|\nabla w|^2\,dx=0.
+$$
+
+Continuity implies ∇w=0, connectedness implies w is constant, and the boundary condition makes that constant zero. This proves uniqueness, not existence.
+
+### MAT-008-06 — Green function representation
+Suppose a Dirichlet Green function G(x,y) exists for -Δ on a bounded smooth domain, with -Δ_y G(x,y)=δ_x(y) and zero boundary trace in y. For a sufficiently smooth solution -Δu=f, u=g on the boundary, Green's second identity (or its punctured-domain limit) yields
+
+$$
+u(x)=\int_\Omega G(x,y)f(y)\,dy
+-\int_{\partial\Omega}g(y)\partial_{n_y}G(x,y)\,dS_y.
+$$
+
+The boundary term containing G vanishes. This representation assumes existence and sufficient regularity of G and u; it does not construct G for arbitrary domains.
+
+### MAT-008-07 — Euler–Lagrange equation
+For a twice continuously differentiable Lagrangian L(t,q,v) and a smooth stationary path q with fixed endpoints, take smooth variations η vanishing at the endpoints. Differentiating the action under the integral and integrating by parts gives
+
+$$
+\delta S[q;\eta]=\int_a^b
+\left(L_q-\frac{d}{dt}L_v\right)\eta\,dt.
+$$
+
+The fundamental lemma of variational calculus implies L_q-dL_v/dt=0 componentwise. Stationarity alone does not establish a minimum.
+
+### MAT-008-08 — Beltrami identity
+If L(q,v) has no explicit time dependence, then along a smooth Euler–Lagrange solution,
+
+$$
+\frac{d}{dt}(v\cdot L_v-L)
+=v\cdot\left(\frac{d}{dt}L_v-L_q\right)=0.
+$$
+
+Thus v·L_v-L is constant. With explicit time dependence the derivative instead equals -L_t.
+
+### MAT-008-09 — Dirichlet energy minimization
+For a bounded connected smooth domain, let u be a classical solution of -Δu=f with prescribed Dirichlet data. For smooth competitors u+w with zero boundary trace of w, define
+
+$$
+E[v]=\int_\Omega\left(\frac12|\nabla v|^2-fv\right)\,dx.
+$$
+
+Expansion and Green's first identity cancel the linear term, leaving
+
+$$
+E[u+w]-E[u]=\frac12\int_\Omega|\nabla w|^2\,dx\ge0.
+$$
+
+Equality implies w=0 by the argument in MAT-008-05. This establishes the unique minimizer in the stated competitor class conditional on existence of u.
+
+### MAT-008 — Verification boundary
+Nine established mathematical entries: two invoked integral theorems and seven derived consequences or conditional identities. Analytical checks cover orientation, product-rule cancellation, distributional normalization, boundary signs, uniqueness, first variation and energy positivity. No private research content included. Independent review, primary-source pinpoint locators, formal machine proof and rendered equation verification remain pending.
