@@ -20,7 +20,8 @@ Public registrar of established mathematics, independently worded derivations, a
 | MAT-010 | Measure theory, Banach spaces and compact operators | 9 |
 | MAT-011 | Complex analysis, integral transforms and asymptotics | 9 |
 | MAT-012 | Abstract algebra, number theory and algebraic topology | 9 |
-| | Total | 100 |
+| MAT-013 | Rings, field extensions and homology maps | 9 |
+| | Total | 109 |
 
 ## Mandatory main-only policy
 
