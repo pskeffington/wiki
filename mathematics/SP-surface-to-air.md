@@ -225,3 +225,73 @@ Z_{cross}=\frac{a}{\sigma_t}\left(\frac{3QR}{4gm}-1-\frac{\sigma_t}{2\sigma_w}\r
 $$
 
 For $g=2$ the illustrative thresholds are 102.18 and 1010.36 Ω m². An axial magnetic dipole produces vertical field overhead while a horizontal current dipole produces horizontal field there. Equal norms do not imply cancellation or equal response on one sensor axis. No garment leakage, empirical amplification or detection range is inferred.
+
+## SP-C0019A | Prolonged seawater exposure and the 10 Hz threshold
+
+**Empirical status — unresolved.** No retrieved primary study measured a crossing or established a lower bound for living human torso skin during prolonged natural seawater immersion. Keep two questions separate. Does the magnitude fall below 0.344 Ω m²? Does the model's effective moment exceed the uniform half-space reference? The second depends on phase and geometry.
+
+### Search and evidence ledger
+
+Target continuous multi-hour seawater exposure, living intact human skin, preferably torso, and local area-specific complex impedance at 10 Hz measured during exposure. To demonstrate a decrease through the threshold, require paired baseline and immersed measurements at the same site. Searched English-language indexed papers and reports using combinations of seawater, sea water, saltwater, saline, prolonged immersion, saturation diving, skin impedance, electrical resistance, skin barrier, hydration and 10 Hz. This bounded search is not a systematic review. Separate reports of injury, total-body impedance, post-exposure readings and measurements through garments from local interface measurements.
+
+| Primary evidence | Exposure and observation | Decision |
+|---|---|---|
+| [Lost at sea, case history](https://pmc.ncbi.nlm.nih.gov/articles/PMC6706340/) | 75 h afloat in a 5 mm neoprene wetsuit. Clinical findings include localized skin breakdown. | Real prolonged immersion. No 10 Hz skin measurement. Injury cannot quantify intact torso impedance. |
+| [Wekre et al., methods](https://pmc.ncbi.nlm.nih.gov/articles/PMC9559868/) | Commercial saturation diving. Body impedance at 5–200 kHz for hydration assessment. | Lowest frequency 500 times the target. Neither local nor measured across the immersed skin boundary. |
+| [Sea water or its components alter experimental irritant dermatitis in man, abstract](https://pubmed.ncbi.nlm.nih.gov/11301639/) | Irritant-treated forearm, 20 min seawater applications repeated daily over two weeks. Measured water loss and capacitance. | Repeated exposures cannot be summed into continuous immersion. No area-specific 10 Hz spectrum. |
+| [La Count and Kasting, immersion methods and discussion](https://stacks.cdc.gov/view/cdc/195466/cdc_195466_DS1.pdf) | Six split-thickness cadaver skin samples in the immersion experiment. Reported mean resistance after 48 h in saline exceeded 100 kΩ cm², or 10 Ω m². | Ex vivo saline resistance. A mean is not a lower bound on individual magnitudes. |
+| [Time Evolution of the Skin–Electrode Interface, Table 1](https://doi.org/10.3390/s21155210) | Living upper-arm skin under gelled electrodes for up to 24 h. | C0019 sensitivity comparison only. No seawater conversion. |
+
+### Magnitude test and units
+
+Use $e^{i\omega t}$, $\omega=20\pi$ rad/s. Let $Z_A=R+iX$ be the area-specific skin impedance after removing electrode and water-path effects. For one uniform patch of area $A$, $Z_A=A\Delta V/I$. Thus
+
+$$
+M=|Z_A|=\sqrt{R^2+X^2},\qquad
+M_* =0.344\ \Omega\,\mathrm{m}^2=3440\ \Omega\,\mathrm{cm}^2=3.44\ \mathrm{k}\Omega\,\mathrm{cm}^2.
+$$
+
+The requested test is $M<M_*$. Equivalently $|Y_A|>1/M_*=2.9070$ S/m². For the **parallel** RC approximation with areal resistance $R_A$ and capacitance density $C_A$, this means
+
+$$
+R_A^{-2}+(20\pi C_A)^2>M_*^{-2}.
+$$
+
+For $R_A>M_*$ this requires $C_A>\sqrt{M_*^{-2}-R_A^{-2}}/(20\pi)$. A DC resistance or capacitance alone generally cannot classify the measured skin. A group mean of fitted parameters cannot recover individual crossing probabilities.
+
+### Correct phase-aware spherical benchmark
+
+For $a=0.16$ m, $\sigma_t=0.22$ S/m and $\sigma_w=4$ S/m define $c=2+\sigma_t/\sigma_w=2.055$ and $k=2\sigma_t/a=2.75$ S/m². Here k denotes a boundary coefficient, not the spatial wavenumber above. The uniform sphere gives
+
+$$
+|\eta_1|=\frac{3}{\sqrt{(c+kR)^2+(kX)^2}},\qquad
+|\eta_1|>1\iff(R+c/k)^2+X^2<(3/k)^2.
+$$
+
+With $Z_A=M e^{i\phi}$, solving the quadratic $k^2M^2+2ckM\cos\phi+c^2-9=0$ gives the positive boundary
+
+$$
+M_c(\phi)=\frac{\sqrt{9-c^2\sin^2\phi}-c\cos\phi}{k}.
+$$
+
+| Absolute phase (degrees) | Unity boundary (Ω m²) |
+|---:|---:|
+| 0 | 0.343636 |
+| 30 | 0.377771 |
+| 45 | 0.425996 |
+| 60 | 0.504584 |
+| 90 | 0.794774 |
+
+For a passive interface $R\ge0$, magnitudes below 0.343636… imply gain above unity at every phase, while magnitudes at or above 0.794774… cannot exceed unity. Use unrounded expressions at the boundary. The scalar 0.344 is rounded and applies to zero phase only as a model threshold. This is an effective source coefficient, not energy gain, a detection limit or a universal anatomical threshold.
+
+### Recalculation from C0019
+
+Insert the C0019 complex impedances into the 16 cm sphere above. This geometry differs from the 20 cm C0017 hemisphere. The three scenarios are based on group-mean fit parameters, not observed individual impedance magnitudes.
+
+| Electrode wear | M (Ω m²) | M / 0.344 | Absolute sphere coefficient |
+|---|---:|---:|---:|
+| 5 min | 5.22417 | 15.19 | 0.1911 |
+| 8 h | 4.69097 | 13.64 | 0.2007 |
+| 24 h | 4.07383 | 11.84 | 0.2264 |
+
+All three exceed even the largest passive-phase unity threshold. None supplies an immersion trajectory. Do not use these to infer a crossing time. For future paired measurements, a conservative crossing requires a baseline lower uncertainty bound above the target and a subsequent upper bound below it. For phase-aware inference propagate the joint uncertainty in R and X through the circle test. Preserve site, time, water composition, temperature, skin integrity, garment contact and measurement geometry.
