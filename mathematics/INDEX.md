@@ -40,7 +40,7 @@ The lower bound is informative for \(0\leq\epsilon<1\). No unrestricted approxim
 For an undirected graph with symmetric nonnegative weights \(w_{ij}\), let \(L=D-A\), with \(D_{ii}=\sum_j w_{ij}\).
 
 $$
-x^\top Lx=\sum_{i<j}w_{ij}(x_i-x_j)^2\geq0.
+x^\top Lx=\sum_{i\lt j}w_{ij}(x_i-x_j)^2\geq0.
 $$
 
 Thus \(L\) is positive semidefinite. Its kernel consists of vectors constant on each connected component of the positive-weight support graph.
@@ -325,7 +325,7 @@ Induction proves the identity by associativity. Each level remains positive semi
 Suppose corresponding vectors x_j at successive levels satisfy energy comparisons E_j=x_j^T L_j x_j>=0 and
 
 $$
-(1-\epsilon_j)E_{j-1}\leq E_j\leq(1+\epsilon_j)E_{j-1},\quad 0\leq\epsilon_j<1.
+(1-\epsilon_j)E_{j-1}\leq E_j\leq(1+\epsilon_j)E_{j-1},\quad 0\leq\epsilon_j\lt 1.
 $$
 
 Multiplying nonnegative bounds inductively yields
