@@ -14,7 +14,8 @@ Public registrar of established mathematics, independently worded derivations, a
 | MAT-004 | Information and probability | 9 |
 | MAT-005 | Discrete mathematics, numerical analysis and optimization | 9 |
 | MAT-006 | Matrix analysis, probability and information geometry | 9 |
-| | Total | 46 |
+| MAT-007 | Fourier analysis, differential equations and geometry | 9 |
+| | Total | 55 |
 
 ## Mandatory main-only policy
 
