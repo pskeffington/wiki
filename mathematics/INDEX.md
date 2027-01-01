@@ -888,3 +888,113 @@ The kernel component of u equals that of f. Solvability requires f to be orthogo
 
 ### MAT-010 — Verification boundary
 Nine established mathematical entries, independently worded. Analytical review covers measure continuity, convergence inequalities, completeness, operator norm estimates, contraction bounds, compactness and spectral solvability. Invoked dependencies are explicitly distinguished from reconstructed arguments. Bibliographic leads: Folland, Real Analysis; Kreyszig, Introductory Functional Analysis with Applications; Conway, A Course in Functional Analysis. Exact editions, source pages and publication identifiers remain unverified. Independent review, formal machine proofs and rendered equation verification remain pending. No private research material included.
+
+
+## MAT-011 — Complex analysis, integral transforms and asymptotics
+
+### MAT-011-01 — Cauchy–Riemann equations
+For f(z)=u(x,y)+iv(x,y), complex differentiability implies that the difference quotient along the real direction equals that along the imaginary direction. Equating real and imaginary parts gives
+
+$$
+u_x=v_y,\qquad u_y=-v_x.
+$$
+
+Conversely, if u and v are real differentiable at the point and satisfy these equations there, their real linear differential is multiplication by u_x+iv_x. The real differentiability remainder is negligible relative to the modulus of the complex increment, proving complex differentiability. Existence of partial derivatives alone is insufficient.
+
+### MAT-011-02 — Cauchy integral formula
+Let f be holomorphic on a neighborhood of a closed disk, with positively oriented boundary C, and let z lie inside it. Cauchy's integral theorem applied to the region with a small disk about z removed gives equality between the outer integral and the positively oriented small-circle integral of f(w)/(w-z). Parametrizing the small circle and using continuity yields
+
+$$
+f(z)=\frac{1}{2\pi i}\oint_C\frac{f(w)}{w-z}\,dw.
+$$
+
+Differentiating under the fixed contour integral is justified locally by positive distance from the contour, giving
+
+$$
+f^{(n)}(z)=\frac{n!}{2\pi i}\oint_C\frac{f(w)}{(w-z)^{n+1}}\,dw.
+$$
+
+Cauchy's integral theorem is an invoked dependency.
+
+### MAT-011-03 — Residue theorem
+Suppose f is holomorphic on a neighborhood of a closed disk except at finitely many isolated singularities a_j strictly inside it. Excising disjoint small disks and invoking Cauchy's integral theorem reduces the outer integral to the sum of small-circle integrals. Uniform convergence of each Laurent series on its integration circle permits termwise integration; only the power -1 survives. Writing r_j for its coefficient gives
+
+$$
+\oint_C f(z)\,dz=2\pi i\sum_j r_j.
+$$
+
+At a simple pole a, r equals the limit of (z-a)f(z). The argument uses the classical Laurent expansion theorem.
+
+### MAT-011-04 — Laplace transform of a derivative
+For continuously differentiable f on the nonnegative real axis with f and f' bounded in modulus by C exp(at), define the unilateral Laplace transform for complex s with real part greater than a:
+
+$$
+F(s)=\int_0^\infty e^{-st}f(t)\,dt.
+$$
+
+Integration by parts, with the upper boundary term vanishing by exponential decay, gives
+
+$$
+\int_0^\infty e^{-st}f'(t)\,dt=sF(s)-f(0).
+$$
+
+The initial value term is essential for the unilateral convention.
+
+### MAT-011-05 — Laplace convolution identity
+For continuous functions f,g of exponential order, define h(t) as the integral of f(u)g(t-u) from zero to t. For real part of s larger than both exponential growth exponents, the transformed double integral is absolutely integrable. Changing variables to u and v=t-u and applying Fubini gives
+
+$$
+\int_0^\infty e^{-st}h(t)\,dt=F(s)G(s).
+$$
+
+The triangular domain becomes the nonnegative quadrant, where the integrand factors. Absolute integrability justifies the interchange.
+
+### MAT-011-06 — Bromwich inversion
+Let f be continuous on the nonnegative axis, of exponential order a, and choose real c>a. Extend e^{-ct}f(t) by zero for negative t. Its Fourier transform with kernel exp(-iωt) is F(c+iω). If this Fourier transform is integrable, Fourier inversion at positive t gives
+
+$$
+f(t)=\frac{e^{ct}}{2\pi}\int_{-\infty}^{\infty}e^{i\omega t}F(c+i\omega)\,d\omega.
+$$
+
+Substituting s=c+iω gives the vertical-contour inversion formula. This is a sufficient-condition version derived from the invoked Fourier inversion theorem, not a claim of absolute convergence for every Laplace transform.
+
+### MAT-011-07 — Taylor integral remainder
+For f with n+1 continuous derivatives on the interval joining a and x, repeated integration by parts starting from the fundamental theorem of calculus yields
+
+$$
+f(x)=\sum_{k=0}^{n}\frac{f^{(k)}(a)}{k!}(x-a)^k+
+\frac{1}{n!}\int_a^x(x-t)^n f^{(n+1)}(t)\,dt.
+$$
+
+If the modulus of the final derivative is bounded by M on that interval, the remainder satisfies
+
+$$
+|R_n(x)|\leq\frac{M|x-a|^{n+1}}{(n+1)!}.
+$$
+
+The absolute-value bound applies in either direction from a.
+
+### MAT-011-08 — Laplace's method
+Let phi be real and twice continuously differentiable on a compact interval, with a unique interior minimum x_0 and phi''(x_0)=κ>0. Let g be continuous. For positive t tending to infinity,
+
+$$
+\lim_{t\to\infty}\sqrt{t}\,e^{t\phi(x_0)}
+\int_a^b e^{-t\phi(x)}g(x)\,dx
+=g(x_0)\sqrt{\frac{2\pi}{\phi''(x_0)}}.
+$$
+
+Outside a small neighborhood of the minimum, compactness gives a strictly positive phase gap. Inside, Taylor expansion bounds the phase difference below by a positive quadratic. Rescaling x-x_0=y/sqrt(t) and applying dominated convergence gives the Gaussian integral. The limit remains valid when g(x_0)=0, but then it does not give a nonzero leading equivalent.
+
+### MAT-011-09 — One-dimensional stationary phase
+Let g be smooth with compact support in an open interval, and phi be real smooth there with exactly one stationary point x_0 on the support, lying in the interval interior and satisfying phi''(x_0) nonzero. For positive t tending to infinity, the classical stationary-phase theorem gives
+
+$$
+\int e^{it\phi(x)}g(x)\,dx=
+e^{it\phi(x_0)+i\pi\sigma/4}
+g(x_0)\sqrt{\frac{2\pi}{t|\phi''(x_0)|}}+O(t^{-3/2}),
+$$
+
+where sigma is the sign of phi''(x_0). Away from the stationary point, repeated integration by parts using the nonvanishing phase derivative gives rapid decay. Locally the one-dimensional Morse change of variable makes the phase exactly quadratic, with Jacobian magnitude at the stationary point equal to the inverse square root of the absolute curvature. The leading constant follows from the oscillatory Gaussian integral, interpreted by positive Gaussian damping followed by removal of damping. The stated remainder is an invoked stationary-phase theorem conclusion, not established by the leading-order argument alone.
+
+### MAT-011 — Verification boundary
+Nine established entries with independently worded arguments. Analytical checks cover complex differential compatibility, contour orientation, Laurent coefficient selection, transform boundary terms, absolute integrability, Fourier normalization, Taylor remainder, Gaussian scaling and stationary-phase sign. Invoked theorem dependencies and unproved remainder estimates are identified. Bibliographic leads: Ahlfors, Complex Analysis; Widder, The Laplace Transform; Olver, Asymptotics and Special Functions. Exact editions and pinpoint locators remain unverified. Independent review, formal machine proofs and rendered equation checks remain pending. No private research content included.
