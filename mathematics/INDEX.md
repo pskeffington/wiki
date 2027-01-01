@@ -225,3 +225,118 @@ The bottleneck distance minimizes the maximum L-infinity matching cost, allowing
 - Cohen-Steiner, Edelsbrunner and Harer, Stability of Persistence Diagrams, Discrete & Computational Geometry (2007).
 
 These are bibliographic pointers, not freshly verified pinpoint citations. Elementary derivations were checked analytically; invoked deep theorems are explicitly identified. Independent review, formal verification and primary-source page checks remain pending.
+
+## MAT-004 — Information, probability and multiscale mathematics
+
+Public mathematical facts and independently worded elementary derivations. Logs are base two for coding lengths and natural for likelihood derivatives unless otherwise stated.
+
+### MAT-004-01 — Minimum description length
+
+For a finite or countable model family with specified uniquely decodable model and conditional data codes, the two-part MDL objective is
+
+$$
+\widehat M\in\arg\min_M\{\ell(M)+\ell(x\mid M)\}.
+$$
+
+Lengths are in bits. Ideal lengths -log_2 pi(M) and -log_2 p(x|M) yield -log_2[pi(M)p(x|M)], whose minimizer is a MAP model for a fixed observation and normalized discrete prior and likelihood. Ideal real lengths need not be integer code lengths. This equivalence is specific to the stated two-part construction, not all MDL methods. Existence of a minimizer is assumed.
+
+### MAT-004-02 — Entropy and mutual information
+
+For finite discrete variables,
+
+$$
+H(X)=-\sum_x p(x)\log_2 p(x),\qquad
+I(X;Y)=H(X)-H(X\mid Y)
+=D_{\rm KL}(p_{XY}\Vert p_Xp_Y)\geq0.
+$$
+
+Use 0 log 0 = 0. Expansion of the joint probability logarithm gives the entropy identity. Nonnegativity follows from Gibbs' inequality (or Jensen's inequality applied to the negative logarithm). Equality holds exactly for independence.
+
+### MAT-004-03 — Sufficient statistics and information
+
+Let T=T(X) be deterministic, and let a finite random parameter Theta have a prior and conditional sampling distribution. Then
+
+$$
+I(\Theta;X)=I(\Theta;T)+I(\Theta;X\mid T).
+$$
+
+The chain rule and determinism establish the identity. If the conditional distribution of X given T is independent of Theta on the relevant support, the last term vanishes. Conversely, equality implies conditional independence under the chosen joint law; this alone need not establish sufficiency for parameter values excluded by the prior.
+
+### MAT-004-04 — Multinomial lattice normalization
+
+For n independent categorical draws with k categories and probabilities p_i>=0 summing to one, the count vector m has nonnegative integer entries summing to n:
+
+$$
+P(M=m)=\frac{n!}{\prod_{i=1}^k m_i!}\prod_{i=1}^k p_i^{m_i}.
+$$
+
+The coefficient counts distinct ordered sequences with the same counts. The multinomial theorem gives total probability (sum_i p_i)^n=1. Adopt 0^0=1 in this probability expression. The support lattice has binomial(n+k-1,k-1) possible count vectors before excluding zero-probability outcomes.
+
+### MAT-004-05 — Conditioning a discrete prior
+
+For a normalized discrete mass function q and an event A with q(A)>0,
+
+$$
+q_A(x)=\frac{q(x)\mathbf 1_A(x)}{\sum_{y\in A}q(y)}.
+$$
+
+Summation over x gives one. Simply restricting the original mass to A without division yields total mass q(A), not necessarily one. Conditioning on zero-mass events is not defined by this formula.
+
+### MAT-004-06 — Dirichlet–multinomial conjugacy
+
+For categorical probabilities p on the k-category simplex (k>=2), let the prior be Dirichlet(alpha), with alpha_i>0. Multiplying its density by the multinomial likelihood yields
+
+$$
+p\mid m\sim\operatorname{Dirichlet}(\alpha+m),\qquad
+P(X_{n+1}=i\mid m)=\frac{\alpha_i+m_i}{\sum_j\alpha_j+n}.
+$$
+
+The first result follows by adding exponents of p_i; the second is the posterior mean of p_i. Predictive probabilities sum to one. The count coefficient is independent of p and cancels in posterior normalization.
+
+### MAT-004-07 — Normalized hypergraph Laplacian
+
+For a finite undirected hypergraph with binary incidence matrix B, positive edge weights W=diag(w_e), edge cardinalities D_e=diag(delta_e)>0, and weighted vertex degrees D_v=diag(sum_e w_e B_ve)>0, define
+
+$$
+L=I-D_v^{-1/2}BW D_e^{-1}B^\top D_v^{-1/2}.
+$$
+
+Writing z=D_v^{-1/2}x gives
+
+$$
+x^\top Lx=\frac12\sum_e\frac{w_e}{\delta_e}
+\sum_{u,v\in e}(z_u-z_v)^2\geq0.
+$$
+
+Expansion proves the identity using the weighted degree definition. The subtracted matrix is positive semidefinite by factorization, so 0<=L<=I in semidefinite order. This is one specific normalized hypergraph construction, not a universal definition.
+
+### MAT-004-08 — Nested Galerkin coarsening
+
+Let L_0 be symmetric positive semidefinite and Q_j map coarse coordinates at level j into level j-1. Define L_j=Q_j^T L_{j-1}Q_j. Then
+
+$$
+L_k=(Q_1Q_2\cdots Q_k)^\top L_0(Q_1Q_2\cdots Q_k).
+$$
+
+Induction proves the identity by associativity. Each level remains positive semidefinite. This is an exact energy pullback, not a guarantee of approximation quality or graph-Laplacian structure for arbitrary Q_j.
+
+### MAT-004-09 — Recursive multiplicative error
+
+Suppose corresponding vectors x_j at successive levels satisfy energy comparisons E_j=x_j^T L_j x_j>=0 and
+
+$$
+(1-\epsilon_j)E_{j-1}\leq E_j\leq(1+\epsilon_j)E_{j-1},\quad 0\leq\epsilon_j<1.
+$$
+
+Multiplying nonnegative bounds inductively yields
+
+$$
+E_0\prod_{j=1}^k(1-\epsilon_j)\leq E_k
+\leq E_0\prod_{j=1}^k(1+\epsilon_j).
+$$
+
+For a target upper relative error eta>=0, equal allocation epsilon=(1+eta)^(1/k)-1 attains the upper factor exactly, provided epsilon<1. The lower factor must also be checked for the desired tolerance; no per-level estimate is established by this composition alone.
+
+### MAT-004 — Reference and verification boundary
+
+Bibliographic leads: Rissanen, Modeling by shortest data description (1978); Cover and Thomas, Elements of Information Theory (2006); Zhou, Huang and Schölkopf, Learning with Hypergraphs: Clustering, Classification, and Embedding (NeurIPS 2006). No pinpoint citations or direct lineage claims are asserted. All nine entries received a same-assistant analytical check of definitions, normalization, signs and assumptions. Independent review, primary-source inspection and machine verification remain pending. No private research results were transferred.
