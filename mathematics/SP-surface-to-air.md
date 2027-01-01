@@ -172,3 +172,56 @@ for ax in [0,2]:m.run(8,axis=ax,ids=range(3))
 ~~~
 
 Retain the C0017 ex vivo and C0019 living upper-arm scenarios separately. No salinity, temperature or seawater exposure-time correction was fitted. Closing this item requires in vivo torso measurements with documented contact area, complex phase, frequency, water chemistry, temperature, duration and a method separating skin from electrode, bulk and shunt contributions. No absolute cardiac amplitude or airborne detection range follows.
+
+## SP-C0018B | Analytical benchmark audit, whole-body gate open
+
+The submitted calculation models a sphere in an infinite conductor and a transverse cylindrical limit. No continuous whole-body volume, mesh convergence, domain expansion, current balance or paired exterior estimators were supplied. Preserve the prior CT and skin results separately.
+
+### Spherical harmonic transmission
+
+For a concentric uniform spherical interface, let $\beta=\sigma_t Z_A/a$. Differentiating the Green expansion term $\mathbf r_0\cdot\mathbf r/r^3$ along $\mathbf Q$ gives $\mathbf Q\cdot\mathbf r/r^3$, independent of source offset. Higher harmonics retain offset dependence. Suppress common angular factors and write
+
+$$
+V_t=A_\ell r^{-\ell-1}+B_\ell r^\ell,\qquad V_w=D_\ell r^{-\ell-1}.
+$$
+
+At radius $a$ define $x=B_\ell a^{2\ell+1}$. Normal current continuity and the potential jump give
+
+$$
+\sigma_t[(\ell+1)A_\ell-\ell x]=\sigma_w(\ell+1)D_\ell,\qquad
+A_\ell+x-D_\ell=(\ell+1)\sigma_w Z_A D_\ell/a.
+$$
+
+Eliminating $x$ yields the normalized **electric potential** coefficient
+
+$$
+\eta_\ell=\frac{\sigma_wD_\ell}{\sigma_t A_\ell}
+=\frac{2\ell+1}{\ell\sigma_t/\sigma_w+(\ell+1)(1+\ell\beta)}.
+$$
+
+Order one reproduces C0017. Order two gives $5/(2\sigma_t/\sigma_w+3+6\beta)$. The transverse infinite-cylinder calculation uses radial powers $r^{-1},r$ and gives $2/(\sigma_t/\sigma_w+1+\beta)$. Neither geometry includes an intersecting waterline. Transmission above unity is relative to the homogeneous reference, not a fraction of conserved current. For real nonnegative impedance the sphere exceeds unity only for $Z_A<a(1-\sigma_t/\sigma_w)/(2\sigma_t)$, or 0.344 Ω m² for the inputs below.
+
+The isolated spherical moment is $\mathbf m_0=\mathbf r_0\times\mathbf Q/2$ since the integral of $\mathbf r\times\nabla V$ reduces to a vanishing concentric surface term. Multiplying this moment by $1-\eta_2$ is not established as the total external magnetic moment by the scalar transmission calculation. Keep displaced electric multipoles and intrinsic loop sources distinct.
+
+### Independent numerical check at 10 Hz
+
+Assume $a=0.16$ m, $\sigma_t=0.22$, $\sigma_w=4$ S/m, $d=0.20$ m, $Q=37$ µA m and real $Z_A=0.10$ to $0.50$ Ω m². Both the moment and impedance interval are hypothetical. A peak transient moment does not supply its 10 Hz spectral amplitude. The isolated sphere is fully submerged with 4 cm clearance. Its transmission combined with a point-source half-space solution is a sequential approximation.
+
+With $R=h+d$, use the preceding half-space quadrature normalized by the static limit, $\mathcal A=2R^2|\int_0^\infty k^2 e^{-kh-qd}/(k+q)\,dk|$. Substitution $x=kh$ and adaptive integration on [0,80] gave
+
+| Height | Normalized factor | Conditional horizontal field $\mu_0 Q|\eta_1|\mathcal A/(8\pi R^2)$ |
+|---|---:|---:|
+| 10 m | 0.994543 | 15.47–22.77 fT |
+| 100 m | 0.810234 | 130.58–192.23 aT |
+
+### Magnetic reference correction
+
+For the free-space dipole magnitude use $g=\sqrt{1+3\cos^2\theta}$ and $B_m=\mu_0 gm/(4\pi R^3)$. At $m=10^{-6}$ A m² the axial values are 0.18846 fT and 0.19880 aT before induction. Equatorial values are half those numbers. The submitted table used approximately equatorial scaling while the crossover equation used axial scaling. Compare the same component and geometry before claiming dominance.
+
+Equating scalar magnitudes without induction gives $\eta_{cross}=2gm/(QR)$ and for real impedance
+
+$$
+Z_{cross}=\frac{a}{\sigma_t}\left(\frac{3QR}{4gm}-1-\frac{\sigma_t}{2\sigma_w}\right).
+$$
+
+For $g=2$ the illustrative thresholds are 102.18 and 1010.36 Ω m². An axial magnetic dipole produces vertical field overhead while a horizontal current dipole produces horizontal field there. Equal norms do not imply cancellation or equal response on one sensor axis. No garment leakage, empirical amplification or detection range is inferred.
