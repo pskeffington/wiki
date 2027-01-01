@@ -1178,3 +1178,32 @@ Nine established entries with independently worded arguments. Analytical checks 
 ## MAT-QA-001 — Equation rendering audit
 
 Baseline blob: `60d24461646976dd5a967be894067d3c58fd053019ffe71b1fbb14c06ed7ea65`. Inventory: 109 entries, 113 display equations, 226 display delimiters. Static scan: 0 equations with brace or prohibited escape/macro findings. Local MathJax SVG smoke test: 12 representative equations (including graph energy, entropy, KL, spectral bounds, modular arithmetic, chain boundaries, Green fundamental solution, connection coefficients and stationary phase), 12 passed, zero renderer errors. This is a sampled standalone renderer test, not exhaustive rendering or live GitHub/wiki verification. Remaining 101 display equations and target renderer integration require validation. No mathematical expressions modified.
+
+
+## MAT-QA-005 — Mathematical correctness, first review batch
+
+Reviewed baseline blob: `a6f1da18b9663429f1a44aad6491add00145a0f886b99dd4d5ff36497772139c`. Scope: MAT-001-01 through MAT-003-09 (19 entries). Same-assistant analytical re-derivation, not independent peer review.
+
+| Entry | Check | Disposition |
+|---|---|---|
+| MAT-001-01 | Substitute QP into quadratic form; dimensions conform. | Pass |
+| MAT-001-02 | Triangle and reverse triangle inequalities after applying the positive square root of L. | Pass |
+| MAT-001-03 | Expand symmetric edge sum; kernel characterized by positive-weight paths. | Pass |
+| MAT-001-04 | Differentiate normalized weights; expectation derivative is negative variance. | Pass |
+| MAT-001-05 | One versus two occupied cross-block edges gives identical OR. | Pass |
+| MAT-001-06 | Current vector has zero sum; pseudoinverse solves on constant-orthogonal space. | Pass |
+| MAT-001-07 | Integrate three exponentials; common denominator gives squared difference. | Pass |
+| MAT-001-08 | Chain rule in both orders; conditional independence eliminates one term. | Pass |
+| MAT-001-09 | Likelihood ratio is a power of odds; constant iff exponent is zero. | Pass |
+| MAT-001-10 | Nearest lattice point is at distance at most half the spacing. | Pass |
+| MAT-003-01 | Downward closure follows from pairwise adjacency. | Pass |
+| MAT-003-02 | Maximal-simplex extension proves contiguity; clique case follows from closed neighborhoods. | Pass |
+| MAT-003-03 | Termination follows from vertex count; uniqueness requires strong-core theorem. | Theorem verification pending |
+| MAT-003-04 | Both Courant–Fischer extremizations restrict to the compression subspace. | Pass, standard min-max theorem invoked |
+| MAT-003-05 | Centered indicator gives lower bound; upper bound requires sweep-cut theorem. | Partial, upper theorem verification pending |
+| MAT-003-06 | Rescaling ratio cancels the squared denominator; sparsifier existence invoked. | Partial, existence theorem verification pending |
+| MAT-003-07 | Sublevel inclusion and homology functoriality give module laws. | Pass |
+| MAT-003-08 | Uniform bound gives both inclusions and shifted compositions. | Pass |
+| MAT-003-09 | Interleaving is established; diagram matching requires stability theorem. | Theorem verification pending |
+
+15 entries pass the stated analytical checks; four retain explicit theorem dependencies requiring source-level verification. No counterexample to the stated claims identified in this batch. No equation changes. Remaining 90 entries unreviewed in this pass. Formal machine proofs and independent review remain pending. The user-reported MathJax run (113 display and 34 extracted inline equations, zero failures) is separate rendering evidence, not proof evidence.
