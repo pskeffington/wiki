@@ -27,7 +27,7 @@ This follows by substitution. The identity alone does not establish approximatio
 
 ## MAT-001-02 — Restricted energy approximation
 
-Define \(\|x\|_L=\sqrt{x^\top Lx}\). If \(\|(I-J)x\|_L\leq\epsilon\|x\|_L\) on a specified subspace, the triangle and reverse triangle inequalities give
+Define the energy seminorm \(\|x\|_L=\sqrt{x^\top Lx}\), which is a norm on subspaces intersecting the kernel only at zero. If \(\|(I-J)x\|_L\leq\epsilon\|x\|_L\) on a specified subspace, the triangle and reverse triangle inequalities give
 
 $$
 (1-\epsilon)\|x\|_L\leq\|Px\|_{L_c}\leq(1+\epsilon)\|x\|_L.
@@ -43,7 +43,7 @@ $$
 x^\top Lx=\sum_{i<j}w_{ij}(x_i-x_j)^2\geq0.
 $$
 
-Thus \(L\) is positive semidefinite. Its kernel consists of vectors constant on each connected component.
+Thus \(L\) is positive semidefinite. Its kernel consists of vectors constant on each connected component of the positive-weight support graph.
 
 ## MAT-001-04 — Heat-kernel entropy
 
@@ -125,3 +125,22 @@ The inequality follows from the maximum nearest-integer distance of one half. Fi
 - Standard linear algebra, graph theory, probability and calculus identities are presented in independent wording above.
 
 Reference pointers are bibliographic leads; fresh primary-source page verification and independent proof review have not been performed in this publication pass.
+
+## MAT-002 — Analytical validation
+
+Reviewed blob: 20a59c8aaa59acf8f86f9c0865815924e9da6ef2768603c355e580540331ecc4.
+
+| Entry | Analytical check |
+|---|---|
+| 01 | Substitute QP=J; dimensions agree for P of size m by n and Q of size n by m. |
+| 02 | Apply Euclidean triangle inequalities to L^(1/2)x and L^(1/2)Jx; valid even when L is singular. |
+| 03 | Expand the quadratic form; zero energy requires equality along every positive-weight edge. |
+| 04 | Differentiate S=log Z+t E[lambda]; cancellation leaves -t Var(lambda). |
+| 05 | Boolean OR is unchanged when a second edge is added to an already occupied block pair. |
+| 06 | The unit-current vector is orthogonal to the constant kernel; pseudoinverse solves the current equation. |
+| 07 | Common denominator 2ab(a+b) gives numerator (a-b)^2; equal rates yield zero. |
+| 08 | Expand I(X;Y,Z) in both orders and apply conditional independence. |
+| 09 | Likelihood ratio is (p/(1-p))^(m1-m2); constant precisely for equal counts. |
+| 10 | Nearest-integer rounding error is at most 1/2, including ties. |
+
+Analytical checks: 10/10. Two terminology clarifications applied (energy seminorm and positive-weight connectivity). This is a same-assistant analytical review, not independent peer review or formal machine verification. Primary-source pinpoint verification remains pending. No new research claims or private material added.
