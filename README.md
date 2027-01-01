@@ -18,7 +18,8 @@ Public registrar of established mathematics, independently worded derivations, a
 | MAT-008 | Vector calculus, elliptic equations and variational calculus | 9 |
 | MAT-009 | Functional analysis, Sturm–Liouville theory and weak derivatives | 9 |
 | MAT-010 | Measure theory, Banach spaces and compact operators | 9 |
-| | Total | 82 |
+| MAT-011 | Complex analysis, integral transforms and asymptotics | 9 |
+| | Total | 91 |
 
 ## Mandatory main-only policy
 
