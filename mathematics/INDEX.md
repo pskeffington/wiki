@@ -1091,3 +1091,86 @@ Here n_k counts k-simplices and chi is the Euler characteristic. The identity fo
 
 ### MAT-012 — Verification boundary
 Nine established entries with independently worded proofs or definitions. Analytical checks cover coset partition and cardinality, normality, quotient well-definedness, modular invertibility, finite group order, simultaneous congruences, boundary sign cancellation, rank-nullity and alternating rank cancellation. Bibliographic leads: Dummit and Foote, Abstract Algebra; Hardy and Wright, An Introduction to the Theory of Numbers; Hatcher, Algebraic Topology. Exact editions and pinpoint locators remain unverified. Independent review, formal machine proofs and live rendering remain pending. No private research included.
+
+
+## MAT-013 — Rings, field extensions and homology maps
+
+### MAT-013-01 — Ideals and quotient rings
+Let R be a commutative ring with identity and I an ideal. Coset addition and multiplication define R/I. If a'=a+i and b'=b+j with i,j in I, then
+
+$$
+a'b'-ab=aj+bi+ij\in I.
+$$
+
+Addition is likewise independent of representatives. The natural projection is a surjective ring homomorphism with kernel I.
+
+### MAT-013-02 — Ring isomorphism theorem
+For a unital homomorphism f:R to S of commutative rings with identity, its kernel I is an ideal: it is an additive subgroup and f(ra)=f(r)f(a)=0 whenever a belongs to I. The map from R/I to the image of f sending a+I to f(a) is well-defined, preserves operations, is surjective, and is injective by the kernel criterion. Thus
+
+$$
+R/I\cong f(R).
+$$
+
+### MAT-013-03 — Polynomial quotient normal form
+Let F be a field and p a monic polynomial of degree d at least one. Polynomial division gives a unique representative of degree below d for each coset in F[x]/(p). Uniqueness follows because a nonzero multiple of p has degree at least d. Consequently the residue classes of 1,x,...,x^{d-1} form an F-basis and
+
+$$
+\dim_F F[x]/(p)=d.
+$$
+
+Polynomial division is an invoked elementary dependency.
+
+### MAT-013-04 — Irreducibility and field construction
+Under MAT-013-03, if p is irreducible, every nonzero representative a of degree below d is coprime to p. The polynomial Euclidean algorithm supplies u,v with
+
+$$
+ua+vp=1.
+$$
+
+Reduction modulo p gives an inverse of a. Conversely if p factors into two positive-degree polynomials, both factors have nonzero residue classes whose product is zero, which is impossible in a field. Thus F[x]/(p) is a field exactly when p is irreducible.
+
+### MAT-013-05 — Tower law for field extensions
+For fields F contained in K contained in L, assume both successive extension degrees are finite. Let a_i be an F-basis of K and b_j a K-basis of L. The products a_i b_j span L over F by expanding each K-coefficient in the first basis. A vanishing F-linear combination of products has all K-coefficients zero by independence of the b_j, and then all F-coefficients zero by independence of the a_i. Therefore
+
+$$
+[L:F]=[L:K][K:F].
+$$
+
+### MAT-013-06 — Finite field cardinality and Frobenius
+If p is prime and h is irreducible of degree d over the field of p elements, MAT-013-03 and MAT-013-04 construct a field with q=p^d elements. Each of d coordinates has p choices. Its nonzero elements form a group of order q-1, so Lagrange's theorem gives x^q=x for every field element, including zero. In characteristic p the intermediate binomial coefficients vanish, giving
+
+$$
+(a+b)^p=a^p+b^p,\qquad (ab)^p=a^pb^p.
+$$
+
+The Frobenius map x to x^p is injective since a field has no nonzero nilpotents, and surjective by finiteness. Existence of irreducible polynomials of every degree and uniqueness of finite fields of a given size are not proved here.
+
+### MAT-013-07 — Chain maps
+For chain complexes C and D over a field, a chain map consists of degree-preserving linear maps f_k satisfying
+
+$$
+\partial^D_k f_k=f_{k-1}\partial^C_k.
+$$
+
+A cycle maps to a cycle by this identity, and a boundary maps to a boundary by the same identity one degree higher. Composition of chain maps is a chain map by substitution.
+
+### MAT-013-08 — Induced homology maps
+For a chain map f as in MAT-013-07, define its induced map by
+
+$$
+H_k(f)([z])=[f_k(z)].
+$$
+
+If two cycles differ by a boundary, their images differ by a boundary, proving independence of representatives. Linearity follows from linearity of f_k. The induced map of an identity is an identity, and the induced map of a composition equals the composition of induced maps.
+
+### MAT-013-09 — Chain homotopy invariance
+Suppose chain maps f,g from C to D admit degree-raising linear maps s_k with
+
+$$
+f_k-g_k=\partial^D_{k+1}s_k+s_{k-1}\partial^C_k.
+$$
+
+For a cycle z the second term vanishes, so f_k(z)-g_k(z) is a boundary. Therefore H_k(f)=H_k(g). This proves invariance under chain homotopy. For singular homology, the classical prism construction supplies a chain homotopy from a continuous homotopy of maps; that construction is invoked, not reconstructed here. Chain-homotopy equivalences consequently induce homology isomorphisms by MAT-013-08.
+
+### MAT-013 — Verification boundary
+Nine established entries with independently worded arguments. Analytical checks cover quotient well-definedness, kernel and image, polynomial normal forms, invertibility, extension bases, finite-field arithmetic, chain-map compatibility and homotopy cancellation. Bibliographic leads: Dummit and Foote, Abstract Algebra; Hatcher, Algebraic Topology. Editions and pinpoint locators are unverified. Independent review, formal machine proofs and live rendering remain pending. No private research included.
