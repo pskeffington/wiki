@@ -340,3 +340,103 @@ For a target upper relative error eta>=0, equal allocation epsilon=(1+eta)^(1/k)
 ### MAT-004 — Reference and verification boundary
 
 Bibliographic leads: Rissanen, Modeling by shortest data description (1978); Cover and Thomas, Elements of Information Theory (2006); Zhou, Huang and Schölkopf, Learning with Hypergraphs: Clustering, Classification, and Embedding (NeurIPS 2006). No pinpoint citations or direct lineage claims are asserted. All nine entries received a same-assistant analytical check of definitions, normalization, signs and assumptions. Independent review, primary-source inspection and machine verification remain pending. No private research results were transferred.
+
+## MAT-005 — Discrete mathematics, numerical analysis and optimization
+
+Established mathematical facts, with independently worded derivations.
+
+### MAT-005-01 — Equivalence relations and partitions
+
+A reflexive, symmetric and transitive relation on a set X defines classes [x] containing all elements equivalent to x. Reflexivity ensures coverage. If two classes intersect, symmetry and transitivity imply equality, so distinct classes are disjoint. Conversely, membership in the same block of a partition defines an equivalence relation. The quotient set consists of these classes.
+
+### MAT-005-02 — Quotient metric under isometries
+
+Let a finite group G act by isometries on a metric space (X,d). Define the distance between orbits by
+
+$$
+d_G([x],[y])=\min_{g\in G}d(x,gy).
+$$
+
+Changing representatives permutes the minimizing group elements. Symmetry follows by inversion, and the triangle inequality follows by composing minimizing isometries and applying the original triangle inequality. Since the group is finite, zero distance implies the same orbit. For arbitrary partitions, minimum pairwise distance need not satisfy the triangle inequality.
+
+### MAT-005-03 — Partition refinement
+
+For partitions P and Q of a nonempty set, their common refinement consists of all nonempty intersections of a block of P with a block of Q. Each element belongs to exactly one such intersection. Every partition refining both P and Q also refines this intersection partition, proving it is the coarsest common refinement.
+
+### MAT-005-04 — Centered first difference
+
+For a real function with five continuous derivatives near x and positive step h, Taylor expansion gives
+
+$$
+\frac{f(x+h)-f(x-h)}{2h}
+=f'(x)+\frac{h^2}{6}f'''(x)+O(h^4).
+$$
+
+Subtract the two Taylor expansions through degree four and divide by 2h. Even powers cancel. The approximation is second-order accurate as h tends to zero.
+
+### MAT-005-05 — Centered second difference
+
+For a real function with six continuous derivatives near x,
+
+$$
+\frac{f(x+h)-2f(x)+f(x-h)}{h^2}
+=f''(x)+\frac{h^2}{12}f^{(4)}(x)+O(h^4).
+$$
+
+Adding the expansions through degree five cancels odd powers. This stencil is exact for polynomials of degree at most three.
+
+### MAT-005-06 — Explicit Euler stability
+
+For the scalar test equation y'=lambda y with complex lambda and positive step h, explicit Euler gives
+
+$$
+y_n=(1+h\lambda)^n y_0.
+$$
+
+Repeated substitution proves the formula. Perturbations remain bounded if the amplification factor has modulus at most one and decay if its modulus is strictly below one. For real negative lambda, decay requires
+
+$$
+0\lt h\lt \frac{2}{|\lambda|}.
+$$
+
+This is a scalar absolute-stability result, not a general nonlinear convergence theorem.
+
+### MAT-005-07 — Convex quadratic minimization
+
+For a symmetric positive-definite real matrix A, vector b and objective F(x)=x^T A x/2-b^T x, the unique minimizer is x_* = A^{-1}b. Completing the square gives
+
+$$
+F(x)-F(x_*)=\frac12(x-x_*)^\top A(x-x_*).
+$$
+
+Positive definiteness makes the difference strictly positive away from the minimizer.
+
+### MAT-005-08 — Equality-constrained quadratic optimization
+
+For the preceding objective with constraint Cx=d, assume C has full row rank. The Lagrangian stationarity and feasibility equations are
+
+$$
+Ax-b+C^\top\lambda=0,\qquad Cx=d.
+$$
+
+Eliminating x gives
+
+$$
+\lambda=(CA^{-1}C^\top)^{-1}(CA^{-1}b-d).
+$$
+
+The Schur complement is positive definite by full row rank. The resulting feasible stationary point is the unique global minimizer by strict convexity.
+
+### MAT-005-09 — Rayleigh quotient optimization
+
+For a real symmetric matrix A with smallest and largest eigenvalues lambda_min and lambda_max, any nonzero real vector x satisfies
+
+$$
+\lambda_{\min}\leq\frac{x^\top Ax}{x^\top x}\leq\lambda_{\max}.
+$$
+
+Expand x in an orthonormal eigenbasis. The quotient is a convex combination of eigenvalues with weights equal to squared coordinates divided by squared norm. Extremes are attained by corresponding eigenvectors.
+
+### MAT-005 — Verification boundary
+
+Analytical checks: class intersection, orbit representative invariance and triangle inequality, partition refinement, Taylor cancellation for both stencils, scalar amplification, completion of squares, Schur complement invertibility, and eigenbasis expansion. These are same-assistant derivations of standard mathematics, not claims of novel research. Bibliographic leads: standard texts on discrete mathematics, numerical analysis and convex optimization. Primary-source pinpoint checks, independent review and live math rendering remain pending. No private research material transferred.
