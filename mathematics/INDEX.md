@@ -242,9 +242,9 @@ Lengths are in bits. Ideal lengths -log_2 pi(M) and -log_2 p(x|M) yield -log_2[p
 
 ### MAT-004-02 — Entropy and mutual information
 
-For finite discrete variables,
+For finite discrete variables, use base-two logarithms for entropy, mutual information and the relative entropy in this identity.
 
-$$
+$
 H(X)=-\sum_x p(x)\log_2 p(x),\qquad
 I(X;Y)=H(X)-H(X\mid Y)
 =D_{\rm KL}(p_{XY}\Vert p_Xp_Y)\geq0.
@@ -335,7 +335,7 @@ E_0\prod_{j=1}^k(1-\epsilon_j)\leq E_k
 \leq E_0\prod_{j=1}^k(1+\epsilon_j).
 $$
 
-For a target upper relative error eta>=0, equal allocation epsilon=(1+eta)^(1/k)-1 attains the upper factor exactly, provided epsilon<1. The lower factor must also be checked for the desired tolerance; no per-level estimate is established by this composition alone.
+For k>=1 and a target upper relative error eta>=0, equal allocation epsilon=(1+eta)^(1/k)-1 attains the upper factor exactly, provided epsilon<1. The lower factor must also be checked for the desired tolerance; no per-level estimate is established by this composition alone.
 
 ### MAT-004 — Reference and verification boundary
 
@@ -1207,3 +1207,39 @@ Reviewed baseline blob: `a6f1da18b9663429f1a44aad6491add00145a0f886b99dd4d5ff364
 | MAT-003-09 | Interleaving is established; diagram matching requires stability theorem. | Theorem verification pending |
 
 15 entries pass the stated analytical checks; four retain explicit theorem dependencies requiring source-level verification. No counterexample to the stated claims identified in this batch. No equation changes. Remaining 90 entries unreviewed in this pass. Formal machine proofs and independent review remain pending. The user-reported MathJax run (113 display and 34 extracted inline equations, zero failures) is separate rendering evidence, not proof evidence.
+
+## MAT-QA-006 — Mathematical correctness, second review batch
+
+Baseline blob: `f973f6d9b29e4b5ed0712322cdc2e9331ae223d674e4dbe83d072ea75ae99323`. Same-assistant analytical review; no independent or formal proof certification.
+
+| Entry | Check | Disposition |
+|---|---|---|
+| MAT-004-01 | Negative logarithm reverses product maximization; ideal lengths need not be integer. | Pass |
+| MAT-004-02 | Expand joint log ratio using base two; Gibbs inequality gives independence equality. | Pass |
+| MAT-004-03 | Determinism gives zero conditional information of T given X; prior support caveat valid. | Pass |
+| MAT-004-04 | Count permutations and sum by multinomial theorem; stars and bars counts lattice. | Pass |
+| MAT-004-05 | Sum restricted mass divided by event mass; zero mass excluded. | Pass |
+| MAT-004-06 | Add likelihood exponents to prior exponents; predictive mean follows beta integral ratio. | Pass |
+| MAT-004-07 | Expand ordered pair sum to degree term minus incidence quadratic; subtracted matrix is Gram PSD. | Pass |
+| MAT-004-08 | Induct by congruence; PSD preserved. | Pass |
+| MAT-004-09 | Multiply positive factors; equal upper allocation solves product equation. | Pass |
+| MAT-005-01 | Intersecting classes coincide by symmetry and transitivity. | Pass |
+| MAT-005-02 | Compose minimizing group elements; finiteness ensures minimum and separation. | Pass |
+| MAT-005-03 | Each element has unique block pair; any common refinement lies in intersections. | Pass |
+| MAT-005-04 | Taylor through degree four with O(h^5) remainder; odd terms survive. | Pass |
+| MAT-005-05 | Taylor through degree five with O(h^6) remainder; even terms survive. | Pass |
+| MAT-005-06 | Amplification powers bounded iff modulus at most one for arbitrary initial perturbations. | Pass |
+| MAT-005-07 | Complete square; SPD gives strict positivity. | Pass |
+| MAT-005-08 | Eliminate primal variable; full row rank makes Schur complement SPD. | Pass |
+| MAT-005-09 | Eigenbasis gives convex combination of eigenvalues. | Pass |
+| MAT-006-01 | Positive singular vectors orthonormal; zero eigenvectors map to zero; complete bases. | Pass |
+| MAT-006-02 | Diagonal reciprocal verifies all four Penrose equations. | Pass |
+| MAT-006-03 | Bound delta x by inverse norm and b by forward norm; nonzero b ensures nonzero x. | Pass |
+| MAT-006-04 | Integrability permits linear integration. | Pass |
+| MAT-006-05 | Quadratic form is expected square. | Pass |
+| MAT-006-06 | Indicator dominated by squared standardized deviation. | Pass |
+| MAT-006-07 | Apply negative log inequality on support; equality requires matching masses. | Pass |
+| MAT-006-08 | Differentiate finite normalization; weighted outer products PSD. | Pass |
+| MAT-006-09 | Injective square-root embedding; expand squared distance and use nonnegative affinity. | Pass |
+
+Two prose clarifications applied: consistent base-two logarithms in MAT-004-02 and positive level count k in MAT-004-09. All 27 analytical checks pass with these clarifications. Display and inline equation strings unchanged. Cumulative review: 46 of 109 entries, 42 analytical passes and four outstanding theorem dependencies from MAT-QA-005. Remaining 63 entries unreviewed in this audit. Standard theorem dependencies, primary-source locators, independent review and formal machine verification remain outstanding. No private material added.
