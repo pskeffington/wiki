@@ -51,10 +51,10 @@ For eigenvalues \(\lambda_i\) of a finite symmetric Laplacian and \(t>0\), defin
 
 $$
 S=\log Z+t\mathbb E_p[\lambda],\qquad
--\frac{dS}{d\log t}=t^2\operatorname{Var}_p(\lambda).
+-\frac{dS}{d\log t}=t^2\mathrm{Var}_p(\lambda).
 $$
 
-Differentiate the partition function: \(d\log Z/dt=-\mathbb E_p[\lambda]\) and \(d\mathbb E_p[\lambda]/dt=-\operatorname{Var}_p(\lambda)\). Natural logarithms are used.
+Differentiate the partition function: \(d\log Z/dt=-\mathbb E_p[\lambda]\) and \(d\mathbb E_p[\lambda]/dt=-\mathrm{Var}_p(\lambda)\). Natural logarithms are used.
 
 ## MAT-001-05 — Binary aggregation
 
@@ -113,7 +113,7 @@ Factorization establishes sufficiency of \(m\). The likelihood ratio for two gra
 For real \(y\), step size \(\Delta>0\), and nearest-integer rounding,
 
 $$
-w=\Delta\operatorname{round}(y/\Delta),\qquad |w-y|\leq\Delta/2.
+w=\Delta\mathrm{round}(y/\Delta),\qquad |w-y|\leq\Delta/2.
 $$
 
 The inequality follows from the maximum nearest-integer distance of one half. Fix a tie convention for deterministic implementation.
@@ -287,7 +287,7 @@ Summation over x gives one. Simply restricting the original mass to A without di
 For categorical probabilities p on the k-category simplex (k>=2), let the prior be Dirichlet(alpha), with alpha_i>0. Multiplying its density by the multinomial likelihood yields
 
 $$
-p\mid m\sim\operatorname{Dirichlet}(\alpha+m),\qquad
+p\mid m\sim\mathrm{Dirichlet}(\alpha+m),\qquad
 P(X_{n+1}=i\mid m)=\frac{\alpha_i+m_i}{\sum_j\alpha_j+n}.
 $$
 
