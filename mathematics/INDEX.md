@@ -501,3 +501,77 @@ This is a metric because the square-root embedding is injective and the Euclidea
 
 ### MAT-006 — Verification boundary
 Analytical review covers orthonormality, pseudoinverse identities, norm bounds, integration linearity, covariance positivity, indicator domination, logarithmic inequality, score normalization and Euclidean metric properties. These are standard mathematical results, not novel research claims. Independent review, primary-source pinpoint verification and live rendering remain pending.
+
+## MAT-007 — Fourier analysis, differential equations and geometry
+
+### MAT-007-01 — Discrete Fourier orthogonality
+For N positive integer and indices 0 <= j,k < N, the geometric series gives
+
+$$
+\sum_{n=0}^{N-1}e^{2\pi i(j-k)n/N}=N\delta_{jk}.
+$$
+
+For j=k every summand is one. Otherwise the ratio is a nontrivial Nth root of unity, so the sum vanishes.
+
+### MAT-007-02 — Discrete Parseval identity
+Define X_k=N^{-1/2}\sum_n x_n e^{-2\pi i kn/N}. The Fourier matrix F satisfies F*F=I by MAT-007-01. Consequently
+
+$$
+\sum_k |X_k|^2=x^*F^*Fx=\sum_n|x_n|^2.
+$$
+
+The inverse transform is F*. This normalization is unitary.
+
+### MAT-007-03 — Fourier differentiation
+For a continuously differentiable 2π-periodic function f, define its coefficient c_k=(2π)^{-1} integral from 0 to 2π of f(x)e^{-ikx} dx. Integration by parts cancels the endpoint term by periodicity and yields c_k(f')=ik c_k(f). For twice continuously differentiable periodic f, repeating gives c_k(f'')=-k²c_k(f).
+
+### MAT-007-04 — Linear autonomous systems
+For constant square matrix A and initial vector x_0, the matrix exponential series converges absolutely in any submultiplicative matrix norm. Termwise differentiation on bounded time intervals gives
+
+$$
+x(t)=e^{tA}x_0,\qquad x'(t)=Ax(t).
+$$
+
+Uniqueness follows by differentiating e^{-tA}x(t), which is constant for every solution.
+
+### MAT-007-05 — Spectral asymptotic stability
+For a finite-dimensional constant matrix A, the zero solution of x'=Ax is asymptotically stable exactly when every eigenvalue has strictly negative real part. Over the complex numbers, a Jordan block J=λI+N with nilpotent N of index m has exponential
+
+$$
+e^{tJ}=e^{t\lambda}\sum_{j=0}^{m-1}\frac{t^jN^j}{j!}.
+$$
+
+Negative real parts dominate all polynomial factors as t tends to infinity. Conversely an eigenvector with nonnegative real part gives a solution that does not decay. For real A, at least one real or imaginary component of that complex solution fails to decay. This criterion does not exclude transient growth.
+
+### MAT-007-06 — Heat equation energy dissipation
+For a sufficiently smooth real solution u_t=κΔu on a bounded smooth domain with κ>0 and homogeneous Dirichlet or homogeneous Neumann boundary conditions, integration by parts gives
+
+$$
+\frac{d}{dt}\frac12\int_\Omega u^2\,dx=-\kappa\int_\Omega|\nabla u|^2\,dx.
+$$
+
+The boundary term vanishes under either condition. Thus squared L² energy is nonincreasing; strict decay is not asserted for constant Neumann modes.
+
+### MAT-007-07 — Tensor contraction invariance
+For a finite-dimensional vector space with basis change e'_j=e_i S^i_j (S invertible), vector components transform as v'=S^{-1}v and covector components as the row α'=αS. Hence α'v'=αSS^{-1}v=αv. The contraction is basis independent.
+
+### MAT-007-08 — Metric transformation
+For a smooth coordinate change x=x(y) with invertible Jacobian J^i_a=∂x^i/∂y^a, the covariant metric transforms as
+
+$$
+g'_{ab}=\sum_{i,j}J^i_a g_{ij}J^j_b,\qquad g'=J^\top gJ.
+$$
+
+Substitution of dx=Jdy preserves the quadratic line element. Positive definiteness is preserved because J maps nonzero vectors to nonzero vectors.
+
+### MAT-007-09 — Levi-Civita connection coefficients
+For a smooth nondegenerate metric g, metric compatibility gives ∂_i g_jk=Γ^l_ij g_lk+Γ^l_ik g_jl. In a coordinate basis, torsion freedom gives Γ^l_ij=Γ^l_ji. Adding the equations with derivative indices i and j and subtracting the equation with derivative index k yields
+
+$$
+\Gamma^m_{ij}=\frac12\sum_k g^{mk}(\partial_i g_{jk}+\partial_j g_{ik}-\partial_k g_{ij}).
+$$
+
+Substitution verifies both conditions, establishing the unique local coefficients. These coefficients are not tensor components.
+
+### MAT-007 — Verification boundary
+Nine established results with independently worded derivations. Analytical checks: geometric-series orthogonality, unitary normalization, periodic boundary cancellation, exponential convergence and uniqueness, Jordan-block decay, heat boundary flux, inverse basis transformation, metric congruence and connection symmetry/compatibility. No private research content included. Primary-source pinpoint locators, independent review, formal machine proof and live rendering remain pending.
