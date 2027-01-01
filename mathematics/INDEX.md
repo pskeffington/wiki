@@ -1174,3 +1174,7 @@ For a cycle z the second term vanishes, so f_k(z)-g_k(z) is a boundary. Therefor
 
 ### MAT-013 — Verification boundary
 Nine established entries with independently worded arguments. Analytical checks cover quotient well-definedness, kernel and image, polynomial normal forms, invertibility, extension bases, finite-field arithmetic, chain-map compatibility and homotopy cancellation. Bibliographic leads: Dummit and Foote, Abstract Algebra; Hatcher, Algebraic Topology. Editions and pinpoint locators are unverified. Independent review, formal machine proofs and live rendering remain pending. No private research included.
+
+## MAT-QA-001 — Equation rendering audit
+
+Baseline blob: `60d24461646976dd5a967be894067d3c58fd053019ffe71b1fbb14c06ed7ea65`. Inventory: 109 entries, 113 display equations, 226 display delimiters. Static scan: 0 equations with brace or prohibited escape/macro findings. Local MathJax SVG smoke test: 12 representative equations (including graph energy, entropy, KL, spectral bounds, modular arithmetic, chain boundaries, Green fundamental solution, connection coefficients and stationary phase), 12 passed, zero renderer errors. This is a sampled standalone renderer test, not exhaustive rendering or live GitHub/wiki verification. Remaining 101 display equations and target renderer integration require validation. No mathematical expressions modified.
