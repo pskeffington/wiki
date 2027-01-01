@@ -782,3 +782,109 @@ Thus g_i is the weak derivative of u and convergence holds in H¹. The inner pro
 
 ### MAT-009 — Verification boundary
 Nine established entries with independently worded derivations and definitions. Dependencies include Hilbert and L² completeness, the parallelogram identity, Cauchy–Schwarz, integration by parts and the invoked Fourier completeness theorem. Analytical checks cover projection existence and uniqueness, orthogonal expansion, representation norm, weighted symmetry, boundary conditions, derivative signs and weak-limit closure. Bibliographic leads: Riesz and Sz.-Nagy, Functional Analysis; Zettl, Sturm–Liouville Theory; Evans, Partial Differential Equations. Editions and pinpoint locators have not been verified. Independent review, formal machine proofs and rendered equation checks remain pending. No private research content included.
+
+
+## MAT-010 — Measure theory, Banach spaces and compact operators
+
+### MAT-010-01 — Measure continuity
+A measure on a sigma algebra is a nonnegative countably additive set function with empty-set measure zero. For increasing measurable sets A_n, disjointify by taking A_1 and successive differences. Countable additivity then gives
+
+$$
+\mu\left(\bigcup_{n=1}^{\infty}A_n\right)=\lim_{n\to\infty}\mu(A_n).
+$$
+
+For decreasing measurable sets B_n with finite measure of B_1, apply the increasing result to B_1 minus B_n and subtract from the finite measure of B_1. This gives continuity from above. The finiteness condition cannot simply be omitted: the intervals [n,infinity) have infinite Lebesgue measure but empty intersection.
+
+### MAT-010-02 — Monotone convergence
+For nonnegative measurable functions f_n increasing pointwise to f, the Lebesgue integral satisfies
+
+$$
+\lim_{n\to\infty}\int f_n\,d\mu=\int f\,d\mu.
+$$
+
+Proof: monotonicity gives the upper bound. For any nonnegative finite-valued integrable simple function s bounded by f and any 0<c<1, the sets where f_n is at least cs increase to a set containing the support of s. Measure continuity applied to each level of s gives a lower bound c times the integral of s. The same argument works for nonintegrable finite-valued simple functions using extended nonnegative integrals. Let c increase to one and take the supremum over simple minorants, which defines the nonnegative integral.
+
+### MAT-010-03 — Fatou and dominated convergence
+For nonnegative measurable f_n, apply monotone convergence to the increasing sequence of tail infima to obtain
+
+$$
+\int\liminf_{n\to\infty} f_n\,d\mu\leq\liminf_{n\to\infty}\int f_n\,d\mu.
+$$
+
+If real measurable f_n converge almost everywhere to f and their absolute values are bounded almost everywhere by an integrable nonnegative g, apply Fatou to g+f_n and g-f_n. Since the integral of g is finite, subtraction yields matching lower and upper bounds:
+
+$$
+\lim_{n\to\infty}\int f_n\,d\mu=\int f\,d\mu.
+$$
+
+Applying the same result to the absolute difference, bounded by 2g, gives convergence in L¹. Pointwise convergence alone is insufficient: n times the indicator of (0,1/n) converges pointwise to zero but has integral one.
+
+### MAT-010-04 — Completeness of Lp
+For 1<=p<infinity, Lp consists of measurable functions with finite p-norm, identified up to almost-everywhere equality. From any Cauchy sequence choose a subsequence u_k with successive differences of p-norm at most 2^{-k}. Minkowski's inequality and monotone convergence show that
+
+$$
+h=\sum_{k=1}^{\infty}|u_{k+1}-u_k|,\qquad \|h\|_p\leq 1.
+$$
+
+Thus h is finite almost everywhere and the subsequence converges absolutely by telescoping to a measurable limit u. Fatou applied to finite tail sums gives
+
+$$
+\|u-u_k\|_p\leq\sum_{j=k}^{\infty}2^{-j}.
+$$
+
+The limit belongs to Lp by the triangle inequality. The original Cauchy sequence converges to the same limit, proving completeness. Minkowski's inequality is an invoked dependency.
+
+### MAT-010-05 — Bounded linear operators and Neumann series
+For Banach spaces X and Y, a linear map T from X to Y is bounded exactly when it is continuous. Its norm is the supremum of ||Tx|| over the unit ball. The forward implication follows from the norm bound, and the reverse follows by scaling the continuity estimate at zero. For bounded operators on X, composition satisfies
+
+$$
+\|ST\|\leq\|S\|\|T\|.
+$$
+
+If ||T|| is strictly below one, the series of powers converges in operator norm because the bounded operators on a Banach space form a Banach space. Multiplication of partial sums by I-T telescopes, proving
+
+$$
+(I-T)^{-1}=\sum_{k=0}^{\infty}T^k,\qquad
+\|(I-T)^{-1}\|\leq\frac{1}{1-\|T\|}.
+$$
+
+Operator-space completeness follows by taking pointwise limits of operator-norm Cauchy sequences and passing the uniform norm estimate to the limit.
+
+### MAT-010-06 — Banach contraction principle
+Let X be a nonempty complete metric space and T a self-map with Lipschitz constant q in [0,1). Starting at any x_0, define x_{n+1}=Tx_n. Iteration and the triangle inequality give, for m>n,
+
+$$
+d(x_n,x_m)\leq\frac{q^n}{1-q}d(x_0,x_1).
+$$
+
+Completeness gives a limit x*, and continuity of T gives Tx*=x*. Two fixed points must have distance at most q times their distance, so they coincide. Taking m to infinity gives the same bound for the distance to x*. For q=0 the map is constant and convergence occurs after one step.
+
+### MAT-010-07 — Compact operators and finite-rank approximation
+A bounded linear map between Banach spaces is compact if the image of every bounded sequence has a convergent subsequence. Finite-rank bounded maps are compact by finite-dimensional bounded-set compactness. If compact maps T_j converge in operator norm to T, repeatedly extract subsequences on which each T_j converges, then take a diagonal subsequence. For inputs bounded by M, the distance between two T-images is at most the corresponding T_j-image distance plus 2M||T-T_j||. Choosing j first and then sufficiently late subsequence terms proves the images are Cauchy. Completeness of the codomain proves compactness of T. The converse approximation claim is not asserted for arbitrary Banach spaces.
+
+### MAT-010-08 — Compact self-adjoint spectral theorem
+For a compact self-adjoint operator K on a real or complex Hilbert space, the classical compact spectral theorem gives an orthonormal family of eigenvectors e_j for the nonzero eigenvalues, counted with multiplicity. These eigenvalues are real, have finite multiplicity and can accumulate only at zero. The orthogonal complement of their closed span is the kernel. Consequently
+
+$$
+Kx=\sum_j\lambda_j\langle x,e_j\rangle e_j
+$$
+
+with the inner product taken linear in its first argument and convergence in Hilbert norm. Orthogonality for distinct eigenvalues follows directly from self-adjointness. Infinite multiplicity at a nonzero eigenvalue would contradict compactness because the images of orthonormal eigenvectors remain separated. The same argument excludes infinitely many eigenvalues bounded away from zero. Existence and completeness of the eigenfamily are invoked parts of the spectral theorem, not proved here.
+
+### MAT-010-09 — Fredholm equation of the second kind
+For a compact self-adjoint K on a Hilbert space, consider
+
+$$
+(I-\alpha K)u=f.
+$$
+
+Take real alpha. For alpha=0 the solution is f. Otherwise, the spectral expansion in MAT-010-08 gives the coefficient equations
+
+$$
+(1-\alpha\lambda_j)\langle u,e_j\rangle=\langle f,e_j\rangle.
+$$
+
+The kernel component of u equals that of f. Solvability requires f to be orthogonal to every eigenvector with alpha times its eigenvalue equal to one. This is also sufficient: on all other eigenspaces the denominators are bounded away from zero because nonzero eigenvalues can accumulate only at zero. Dividing the coefficients therefore produces a square-summable solution. Arbitrary components in the resonant eigenspace give all solutions. Uniqueness holds precisely when the resonant eigenspace is trivial. This is the self-adjoint compact case, not a proof of the general Fredholm alternative.
+
+### MAT-010 — Verification boundary
+Nine established mathematical entries, independently worded. Analytical review covers measure continuity, convergence inequalities, completeness, operator norm estimates, contraction bounds, compactness and spectral solvability. Invoked dependencies are explicitly distinguished from reconstructed arguments. Bibliographic leads: Folland, Real Analysis; Kreyszig, Introductory Functional Analysis with Applications; Conway, A Course in Functional Analysis. Exact editions, source pages and publication identifiers remain unverified. Independent review, formal machine proofs and rendered equation verification remain pending. No private research material included.
