@@ -676,3 +676,109 @@ Equality implies w=0 by the argument in MAT-008-05. This establishes the unique 
 
 ### MAT-008 — Verification boundary
 Nine established mathematical entries: two invoked integral theorems and seven derived consequences or conditional identities. Analytical checks cover orientation, product-rule cancellation, distributional normalization, boundary signs, uniqueness, first variation and energy positivity. No private research content included. Independent review, primary-source pinpoint locators, formal machine proof and rendered equation verification remain pending.
+
+## MAT-009 — Functional analysis, Sturm–Liouville theory and weak derivatives
+
+All inner products in this pass are real unless stated otherwise.
+
+### MAT-009-01 — Hilbert space projection
+For a closed linear subspace M of a Hilbert space H and x in H, let d be the infimum of ||x-m|| over M. A minimizing sequence m_j satisfies, by the parallelogram identity,
+
+$$
+\|m_j-m_k\|^2=2\|x-m_j\|^2+2\|x-m_k\|^2-4\|x-(m_j+m_k)/2\|^2.
+$$
+
+The last squared norm is at least d². Hence the sequence is Cauchy and converges in M to a minimizer p. Varying p along any h in M shows that the derivative at zero of ||x-p-th||² vanishes, so x-p is orthogonal to M. Orthogonality gives
+
+$$
+\|x-m\|^2=\|x-p\|^2+\|p-m\|^2.
+$$
+
+This establishes uniqueness and the orthogonal decomposition H=M plus its orthogonal complement.
+
+### MAT-009-02 — Bessel inequality and Parseval identity
+For an orthonormal sequence e_j in H, set p_N equal to the sum of the first N coefficients times their basis vectors. Orthogonality yields
+
+$$
+\|x-p_N\|^2=\|x\|^2-\sum_{j=1}^N|\langle x,e_j\rangle|^2.
+$$
+
+Nonnegativity proves Bessel's inequality. If the sequence has dense linear span, the best-approximation property implies p_N converges to x, and the infinite sum equals ||x||². Completeness is necessary for this equality for every x.
+
+### MAT-009-03 — Riesz representation for bounded linear functionals
+Let F be a bounded real linear functional on H. If F=0, its representing vector is zero. Otherwise its kernel M is closed. Choose x with F(x) nonzero and let z=x-P_M x. Then z is nonzero and F(z)=F(x). For any y, the vector y-F(y)z/F(z) belongs to M. Taking its inner product with z gives
+
+$$
+F(y)=\langle y,g\rangle,\qquad g=\frac{F(z)}{\|z\|^2}z.
+$$
+
+Cauchy–Schwarz gives ||F|| at most ||g||; evaluating at g/||g|| gives equality. Uniqueness follows by testing the difference of two representing vectors against itself.
+
+### MAT-009-04 — Sturm–Liouville symmetry and orthogonality
+On a finite interval [a,b], take p continuously differentiable and strictly positive, q and w continuous real functions with w strictly positive. Define A u=(-(pu')'+qu)/w with homogeneous Dirichlet boundary conditions on sufficiently smooth functions. In the weighted inner product,
+
+$$
+\langle u,v\rangle_w=\int_a^b uvw\,dx,
+$$
+
+integration by parts gives
+
+$$
+\langle u,Av\rangle_w=\int_a^b(pu'v'+quv)\,dx=\langle Au,v\rangle_w.
+$$
+
+For eigenfunctions with distinct eigenvalues, symmetry implies their weighted inner product vanishes. This calculation proves symmetry on the stated domain, not self-adjointness of an arbitrary operator realization.
+
+### MAT-009-05 — Sturm–Liouville energy quotient
+For a nonzero real Dirichlet eigenfunction Au=λu under MAT-009-04,
+
+$$
+\lambda=\frac{\int_a^b(p|u'|^2+q|u|^2)\,dx}{\int_a^b w|u|^2\,dx}.
+$$
+
+This follows by taking the weighted inner product with u. In particular λ is nonnegative if q is nonnegative, and strictly positive in that case because a nonzero Dirichlet function cannot be constant. No completeness assertion follows from this quotient alone.
+
+### MAT-009-06 — Dirichlet interval spectral decomposition
+For A=-d²/dx² on (0,L), L>0, with zero endpoint values, the energy quotient excludes nonpositive eigenvalues. Solving the constant-coefficient ODE and imposing the endpoints gives
+
+$$
+\lambda_n=(n\pi/L)^2,\qquad e_n(x)=\sqrt{2/L}\sin(n\pi x/L),\quad n=1,2,\ldots.
+$$
+
+Direct integration verifies orthonormality. Completeness in L²(0,L) follows from the classical Fourier completeness theorem applied to the odd extension on (-L,L). Thus every L² function has an expansion in these eigenfunctions converging in L², with coefficients given by inner products. Pointwise convergence is not asserted.
+
+### MAT-009-07 — Distributional derivatives
+A distribution T on an open set Ω is a continuous linear functional on smooth compactly supported test functions with their usual test-function topology. Its derivative is defined by
+
+$$
+(\partial_i T)(\varphi)=-T(\partial_i\varphi).
+$$
+
+For a locally integrable function u, the associated distribution acts by integration. If u is continuously differentiable, integration by parts shows that its distributional derivative agrees with the classical derivative. Compact support removes boundary terms.
+
+### MAT-009-08 — Weak derivative of a continuous piecewise smooth function
+On the real line, u(x)=|x| is locally integrable. Splitting the test-function integral at zero and integrating by parts gives
+
+$$
+u'=\mathrm{sgn}(x),\qquad u''=2\delta_0
+$$
+
+in the distributional sense. The first boundary contributions vanish because u(0)=0. For the second derivative, the jump of the sign function from -1 to +1 contributes twice the test function at zero. The second derivative is not a locally integrable function.
+
+### MAT-009-09 — Sobolev space completeness
+For an open set Ω, H¹(Ω) consists of L² functions whose first distributional derivatives are represented by L² functions. Its norm is
+
+$$
+\|u\|_{H^1}^2=\|u\|_{L^2}^2+\sum_i\|\partial_i u\|_{L^2}^2.
+$$
+
+For a Cauchy sequence u_j in this norm, completeness of L² gives limits u and g_i of the functions and derivatives respectively. For every smooth compactly supported φ, Cauchy–Schwarz permits passage to the limit in
+
+$$
+\int_\Omega u_j\partial_i\varphi\,dx=-\int_\Omega(\partial_i u_j)\varphi\,dx.
+$$
+
+Thus g_i is the weak derivative of u and convergence holds in H¹. The inner product associated with the displayed norm makes H¹ a Hilbert space. No boundary trace or embedding theorem is assumed.
+
+### MAT-009 — Verification boundary
+Nine established entries with independently worded derivations and definitions. Dependencies include Hilbert and L² completeness, the parallelogram identity, Cauchy–Schwarz, integration by parts and the invoked Fourier completeness theorem. Analytical checks cover projection existence and uniqueness, orthogonal expansion, representation norm, weighted symmetry, boundary conditions, derivative signs and weak-limit closure. Bibliographic leads: Riesz and Sz.-Nagy, Functional Analysis; Zettl, Sturm–Liouville Theory; Evans, Partial Differential Equations. Editions and pinpoint locators have not been verified. Independent review, formal machine proofs and rendered equation checks remain pending. No private research content included.
