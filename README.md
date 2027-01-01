@@ -16,7 +16,8 @@ Public registrar of established mathematics, independently worded derivations, a
 | MAT-006 | Matrix analysis, probability and information geometry | 9 |
 | MAT-007 | Fourier analysis, differential equations and geometry | 9 |
 | MAT-008 | Vector calculus, elliptic equations and variational calculus | 9 |
-| | Total | 64 |
+| MAT-009 | Functional analysis, Sturm–Liouville theory and weak derivatives | 9 |
+| | Total | 73 |
 
 ## Mandatory main-only policy
 
